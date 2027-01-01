@@ -1276,6 +1276,102 @@ body.export-mode .bside-list { display: none !important; }
 body.export-mode .tail-bridge { padding: 190px 0 110px; gap: 22px; }
 body.export-mode .blend-ending { opacity: 1 !important; animation: none !important; }
 
+/* 微博长图专用：P6 致谢 + P7 EXTRA 合并为同一张纯黑长图，中间拉长静默留白，显式展开 SIDE B + 结尾图 */
+body.export-p6-p7,
+body.export-p6-p7 html {
+  background: #0d0e11 !important;
+}
+body.export-p6-p7 #p6 {
+  --ink: #eceae4;
+  --ink-2: #b5b2aa;
+  --ink-3: #83817a;
+  background: #0d0e11 !important;
+  color: #eceae4;
+  min-height: auto;
+}
+body.export-p6-p7 #p6 .poster-inner {
+  min-height: auto;
+  padding-bottom: 10px;
+}
+body.export-p6-p7 #p6 .xy-stamp.ink {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+}
+body.export-p6-p7 #p6 .xy-stamp.ink .stamp-core {
+  background: rgba(255, 255, 255, 0.16);
+  color: #e9e6de;
+}
+body.export-p6-p7 #p6 .xy-stamp.ink .stamp-ring {
+  color: rgba(233, 230, 222, 0.72);
+}
+body.export-p6-p7 #p6 .xy-dots.ink {
+  color: rgba(233, 230, 222, 0.55);
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+}
+body.export-p6-p7 #p6 .cc-pill {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #eceae4;
+}
+body.export-p6-p7 #p6 .closing-note-box {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+  border-left-color: rgba(236, 234, 228, 0.52);
+}
+body.export-p6-p7 #p6 .xy-foot {
+  display: none !important;
+}
+
+body.export-p6-p7 #p7 {
+  background: #0d0e11 !important;
+  min-height: auto;
+}
+body.export-p6-p7 #p7 .xy-topbar {
+  display: none !important;
+}
+body.export-p6-p7 #p7 .poster-inner {
+  min-height: auto;
+  padding-top: 290px;
+}
+body.export-p6-p7 #p7 .slash-stage {
+  padding-top: 0;
+  position: relative;
+}
+/* 致谢与 EXTRA 之间拉开静默下拉距离，中央放极微弱的三点过渡提示 */
+body.export-p6-p7 #p7 .slash-stage::before {
+  content: "·\A·\A·";
+  white-space: pre;
+  position: absolute;
+  top: -195px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  line-height: 28px;
+  font-size: 16px;
+  color: rgba(233, 230, 222, 0.24);
+  letter-spacing: 0;
+}
+body.export-p6-p7 .bside-top-bar {
+  display: flex !important;
+  margin-bottom: 16px;
+}
+body.export-p6-p7 .bside-mini-tag {
+  color: rgba(233, 230, 222, 0.52);
+}
+body.export-p6-p7 .bside-list {
+  display: flex !important;
+}
+body.export-p6-p7 .bside-list li {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+body.export-p6-p7 .tail-bridge {
+  padding: 76px 0 54px;
+  gap: 14px;
+}
+
 /* ==================== 简洁柔和深色模式适配 (prefers-color-scheme: dark) ==================== */
 @media (prefers-color-scheme: dark) {
   html { background: #0f1114; }

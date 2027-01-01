@@ -4,10 +4,21 @@
 
   const params = new URLSearchParams(location.search);
   const isExport = params.get("export") === "1";
-  if (isExport) document.body.classList.add("export-mode");
+  if (isExport) {
+    document.body.classList.add("export-mode");
+    // 导出为 6 张微博长图（P6 与 P7 合并），自动将页码总数同步为 06
+    document.querySelectorAll(".xy-dots span:last-child").forEach((sp) => {
+      if (sp.textContent.trim() === "07") sp.textContent = "06";
+    });
+  }
 
   const onlySection = params.get("section");
-  if (onlySection) {
+  if (onlySection === "p6_p7") {
+    document.body.classList.add("export-p6-p7");
+    document.querySelectorAll(".poster").forEach((sec) => {
+      if (sec.id !== "p6" && sec.id !== "p7") sec.style.display = "none";
+    });
+  } else if (onlySection) {
     document.querySelectorAll(".poster").forEach((sec) => {
       if (sec.id !== onlySection) sec.style.display = "none";
     });

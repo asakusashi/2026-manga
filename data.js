@@ -2942,7 +2942,7 @@ window.ARCHIVE_2026 = {
     {
       "id": "minami-11",
       "work": "MINAMI THE SUPER EVOLUTION",
-      "quote_title": "「下学期见囉」",
+      "quote_title": "「下学期见啰」",
       "episode_title": "《MINAMI THE SUPER EVOLUTION》第 11 话",
       "author": "三都慎司",
       "date": "2026-08-09",
