@@ -2789,6 +2789,57 @@ window.ARCHIVE_2026 = {
   ],
   "highlights": [
     {
+      "id": "bus-28-32-41-57",
+      "work": "二人巴士",
+      "quote_title": "「好喜欢她」",
+      "episode_title": "《二人巴士》第 28 · 32 · 41 · 57 话",
+      "author": "豊林サカネ",
+      "date": "2026-04 / 05 / 08 / 12",
+      "pages": 72,
+      "layout": "quad",
+      "images": [
+        {
+          "src": "assets/highlights/bus_28.jpg",
+          "alt": "二人巴士 第28话",
+          "caption": "第 28 话"
+        },
+        {
+          "src": "assets/highlights/bus_32.jpg",
+          "alt": "二人巴士 第32话",
+          "caption": "第 32 话"
+        },
+        {
+          "src": "assets/highlights/bus_41.jpg",
+          "alt": "二人巴士 第41话",
+          "caption": "第 41 话"
+        },
+        {
+          "src": "assets/highlights/bus_57.jpg",
+          "alt": "二人巴士 第57话",
+          "caption": "第 57 话"
+        }
+      ],
+      "comment": "",
+      "links": [
+        {
+          "label": "第 28 话 ↗",
+          "url": "https://weibo.com/7778872304/QC2jWoS1J"
+        },
+        {
+          "label": "第 32 话 ↗",
+          "url": "https://weibo.com/7778872304/R1oxtpKCU"
+        },
+        {
+          "label": "第 41 话 ↗",
+          "url": "https://weibo.com/7778872304/Rc2yx6QgV"
+        },
+        {
+          "label": "第 57 话 ↗",
+          "url": "https://weibo.com/7778872304/RvbcMfZmg"
+        }
+      ]
+    },
+    {
       "id": "bandiaozi-31",
       "work": "半调子恋人",
       "quote_title": "「所有的情感，都倾注在了鼓声中——」",
@@ -3486,7 +3537,7 @@ window.ARCHIVE_2026 = {
   "extra": {
     "enabled": true,
     "promo_title": "《在梦见小镇相见吧》",
-    "promo_text": "今年还协助朝和老师推广了漫画《在梦见小镇相见吧》，帮忙汉化了其中三话。很喜欢这部作品的氛围，有兴趣的朋友推荐找来看看。",
+    "promo_text": "今年还协助推广了朝和老师的漫画《在梦见小镇相见吧》，帮忙汉化了其中三话。特别喜欢这部作品的氛围，有兴趣的朋友推荐找来看看。",
     "bside_tracks": [
       {
         "jp": "我が光",

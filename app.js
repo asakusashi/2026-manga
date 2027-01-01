@@ -85,13 +85,35 @@
       .join("")}</div>`;
   }
 
-  const [h1, h2, h3, h4] = highlights;
+  const [h0, h1, h2, h3, h4] = highlights;
   document.getElementById("flow-highlights").innerHTML = `
-    <!-- 01. 半调子恋人 第31话 -->
+    <!-- 01. 二人巴士 28 / 32 / 41 / 57 话（置顶） -->
+    <article class="fade-reveal">
+      <div style="text-align:center;">
+        <span class="ed-no">NO.01</span>
+        <div class="ed-quote">${h0.quote_title}</div>
+        <div class="ed-sub">${h0.episode_title} · ${h0.author}</div>
+        ${renderLinks(h0.links, "center")}
+      </div>
+      <div class="ed-bus-quad">
+        ${h0.images
+          .map(
+            (im) => `
+            <div class="ed-bq-item" data-zoom="${im.src}" data-cap="${h0.work} ${im.caption}">
+              <img src="${im.src}" alt="${im.alt}" />
+              <span class="ed-bq-cap">${im.caption}</span>
+            </div>`
+          )
+          .join("")}
+      </div>
+      ${h0.comment ? `<p class="ed-note" style="text-align:center;">${h0.comment}</p>` : ""}
+    </article>
+
+    <!-- 02. 半调子恋人 第31话 -->
     <article class="fade-reveal">
       <div class="ed-bandiaozi-top">
         <div>
-          <span class="ed-no">NO.01</span>
+          <span class="ed-no">NO.02</span>
           <div class="ed-quote">${h1.quote_title}</div>
           <div class="ed-sub">${h1.episode_title} · ${h1.author}</div>
           ${renderLinks(h1.links)}
@@ -107,7 +129,7 @@
       ${h1.comment ? `<p class="ed-note">${h1.comment}</p>` : ""}
     </article>
 
-    <!-- 02. 姐妹星再闪耀 30 / 34 / 43 话 -->
+    <!-- 03. 姐妹星再闪耀 30 / 34 / 43 话 -->
     <article class="fade-reveal">
       <div class="ed-gallery-trio">
         ${h2.images
@@ -121,7 +143,7 @@
           .join("")}
       </div>
       <div style="text-align:center;">
-        <span class="ed-no">NO.02</span>
+        <span class="ed-no">NO.03</span>
         <div class="ed-quote">${h2.quote_title}</div>
         <div class="ed-sub">${h2.episode_title} · ${h2.author}</div>
         ${renderLinks(h2.links, "center")}
@@ -129,11 +151,11 @@
       </div>
     </article>
 
-    <!-- 03. Climax死灵法术 第22话 (左贴边出血单侧羽化 + 右宣纸留白) -->
+    <!-- 04. Climax死灵法术 第22话 (左贴边出血单侧羽化 + 右宣纸留白) -->
     <article class="ed-bleed-split fade-reveal">
       <img class="ed-feather-panel fade-right" src="${h3.images[0].src}" data-zoom="${h3.images[0].src}" data-cap="${h3.episode_title}" />
       <div class="ed-split-copy">
-        <span class="ed-no">NO.03</span>
+        <span class="ed-no">NO.04</span>
         <div class="ed-quote">${h3.quote_title}</div>
         <div class="ed-sub">${h3.episode_title}</div>
         <div class="ed-sub">${h3.author}</div>
@@ -142,10 +164,10 @@
       </div>
     </article>
 
-    <!-- 04. MINAMI THE SUPER EVOLUTION 第11话 (左宣纸留白 + 右贴边出血单侧羽化) -->
+    <!-- 05. MINAMI THE SUPER EVOLUTION 第11话 (左宣纸留白 + 右贴边出血单侧羽化) -->
     <article class="ed-bleed-split reverse fade-reveal">
       <div class="ed-split-copy">
-        <span class="ed-no">NO.04</span>
+        <span class="ed-no">NO.05</span>
         <div class="ed-quote">${h4.quote_title}</div>
         <div class="ed-sub">${h4.episode_title}</div>
         <div class="ed-sub">${h4.author}</div>
@@ -156,54 +178,55 @@
     </article>
   `;
 
-  // ==================== P5 短篇带图散落电影画片票根（横竖自适应 + 换一批 + 精选 + 底部全超链接） ====================
+  // ==================== P5 短篇带图散落电影画片票根（真随机抽取 3~4 篇 + 换一批随机 + 底部全超链接） ====================
   const ticketsEl = document.getElementById("p5-scattered-tickets");
   const inspEl = document.getElementById("p5-inspector");
   const shuffleBtn = document.getElementById("p5-shuffle-btn");
-  const batchNumEl = document.getElementById("p5-batch-num");
 
-  // 智能分组：确保每批网格对称饱满（横图整排跨2列 + 2张竖图，纯竖图每批4张）
-  const landscapeIdxs = [];
-  const portraitIdxs = [];
+  const landscapePoolAll = [];
+  const portraitPoolAll = [];
   oneshots.forEach((o, i) => {
-    if (o.orientation === "landscape") landscapeIdxs.push(i);
-    else portraitIdxs.push(i);
+    if (o.orientation === "landscape") landscapePoolAll.push(i);
+    else portraitPoolAll.push(i);
   });
 
-  // 编排 5 批涵盖全部 17 篇（第 1 批含 1 张大横图 + 2 张高人气竖图，视觉最丰富）
-  const batches = [];
-  const pQueue = [...portraitIdxs];
-  const lQueue = [...landscapeIdxs];
-  // 第 1 批：放一张横图（如少年之日的独角仙）+ 2 张竖图（偶像就是偶像、utopia）
-  const firstBatch = [];
-  if (lQueue.length) firstBatch.push(lQueue.shift());
-  const preferTop = [1, 6].filter((i) => pQueue.includes(i)); // 偶像就是偶像、utopia
-  preferTop.forEach((i) => {
-    pQueue.splice(pQueue.indexOf(i), 1);
-    firstBatch.push(i);
-  });
-  while (firstBatch.length < 3 && pQueue.length) firstBatch.push(pQueue.shift());
-  batches.push(firstBatch);
-
-  // 第 2 批：4 张竖图
-  if (pQueue.length >= 4) batches.push(pQueue.splice(0, 4));
-  // 第 3 批：另一张横图（如野兽般饥渴）+ 2 张竖图
-  if (lQueue.length) {
-    const b = [lQueue.shift()];
-    while (b.length < 3 && pQueue.length) b.push(pQueue.shift());
-    batches.push(b);
-  }
-  // 剩余竖图每 4 张一批，最后不足 4 张用最前竖图补齐偶数格避免缺角
-  while (pQueue.length > 0) {
-    const b = pQueue.splice(0, 4);
-    if (b.length % 2 === 1 && portraitIdxs.length) {
-      const filler = portraitIdxs.find((i) => !b.includes(i));
-      if (filler !== undefined) b.push(filler);
+  function shuffleArr(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
     }
-    batches.push(b);
+    return a;
   }
 
-  let currentBatch = 0;
+  let remLandscape = shuffleArr(landscapePoolAll);
+  let remPortrait = shuffleArr(portraitPoolAll);
+
+  // 真随机抽取一批：若抽到横图则组成「1横+2竖 (共3张)」，否则组成「4竖 (共4张)」，保证网格永远饱满对称
+  function pickRandomBatch() {
+    if (isExport) {
+      // 静态导出模式使用代表性组合（1横+2竖）保证视觉丰富稳定
+      return [2, 1, 6].filter((i) => i < oneshots.length);
+    }
+    if (remPortrait.length < 2) remPortrait = shuffleArr(portraitPoolAll);
+    if (remLandscape.length === 0 && remPortrait.length < 4) {
+      remLandscape = shuffleArr(landscapePoolAll);
+      remPortrait = shuffleArr(portraitPoolAll);
+    }
+
+    const wantLandscape = remLandscape.length > 0 && (Math.random() < 0.45 || remPortrait.length < 4);
+    if (wantLandscape) {
+      const l = remLandscape.shift();
+      const ps = remPortrait.splice(0, 2);
+      // 横图放顶部跨两列，下方配两张竖图
+      return [l, ...ps];
+    }
+    if (remPortrait.length < 4) {
+      const extra = shuffleArr(portraitPoolAll).filter((i) => !remPortrait.includes(i));
+      remPortrait = [...remPortrait, ...extra];
+    }
+    return remPortrait.splice(0, 4);
+  }
 
   function showInsp(o) {
     inspEl.innerHTML = `
@@ -229,8 +252,7 @@
   }
 
   function renderMovieBatch() {
-    const idxs = batches[currentBatch] || [];
-    if (batchNumEl) batchNumEl.textContent = `${currentBatch + 1}/${batches.length}`;
+    const idxs = pickRandomBatch();
     const tones = ["tone-a", "tone-b", "tone-c"];
     ticketsEl.innerHTML = idxs
       .map((idx, pos) => {
@@ -266,7 +288,6 @@
   renderMovieBatch();
   if (shuffleBtn) {
     shuffleBtn.addEventListener("click", () => {
-      currentBatch = (currentBatch + 1) % batches.length;
       renderMovieBatch();
     });
   }

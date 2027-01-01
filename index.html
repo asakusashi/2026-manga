@@ -18,6 +18,7 @@
         <a href="#p4">印象单话</a>
         <a href="#p5">短篇</a>
         <a href="#p6">致谢</a>
+        <a href="#p7">EXTRA</a>
       </div>
     </div>
   </nav>
@@ -34,7 +35,7 @@
             <span class="stamp-ring">ASAKUSA · 2026</span>
             <span class="stamp-core">浅草</span>
           </div>
-          <div class="xy-dots coral"><span>01</span><span>/</span><span>06</span></div>
+          <div class="xy-dots coral"><span>01</span><span>/</span><span>07</span></div>
         </header>
 
         <div class="p1-hero fade-reveal">
@@ -78,7 +79,7 @@
             <span class="stamp-ring">OVERVIEW · 2026</span>
             <span class="stamp-core">总览</span>
           </div>
-          <div class="xy-dots sky"><span>02</span><span>/</span><span>06</span></div>
+          <div class="xy-dots sky"><span>02</span><span>/</span><span>07</span></div>
         </header>
 
         <div class="story-block fade-reveal">
@@ -142,13 +143,14 @@
             <span class="stamp-ring">SERIES · 25</span>
             <span class="stamp-core">连载</span>
           </div>
-          <div class="xy-dots celadon"><span>03</span><span>/</span><span>06</span></div>
+          <div class="xy-dots celadon"><span>03</span><span>/</span><span>07</span></div>
         </header>
 
         <div class="film-intro fade-reveal">
           <div class="film-kicker">2026 SERIALIZED WORKS</div>
           <h2>2026 连载记录</h2>
           <p>全年共更新 25 部连载作品。<span class="no-export">悬停可暂停滚动，点击封面可查看各话发布记录。</span></p>
+          <p class="finished-note">其中《孤木立于花园中》《酷爱电影的庞波小姐（第三卷）》《解剖怪兽》《少女星间漂流记》《姐妹星再闪耀》于 2026 年完结。</p>
         </div>
 
         <!-- 浅色双排电影胶片双向滚动墙 -->
@@ -188,7 +190,7 @@
             <span class="stamp-ring">SELECTED EPISODES</span>
             <span class="stamp-core">选录</span>
           </div>
-          <div class="xy-dots ink"><span>04</span><span>/</span><span>06</span></div>
+          <div class="xy-dots ink"><span>04</span><span>/</span><span>07</span></div>
         </header>
 
         <div class="ed-header fade-reveal">
@@ -215,7 +217,7 @@
             <span class="stamp-ring">ONESHOTS · 17</span>
             <span class="stamp-core">短篇</span>
           </div>
-          <div class="xy-dots warm"><span>05</span><span>/</span><span>06</span></div>
+          <div class="xy-dots warm"><span>05</span><span>/</span><span>07</span></div>
         </header>
 
         <div class="os-head-row fade-reveal">
@@ -223,7 +225,7 @@
             <div class="os-kicker">17 ONESHOTS · 699 PAGES</div>
             <h2>2026 短篇目录</h2>
           </div>
-          <button class="shuffle-btn no-export" id="p5-shuffle-btn">换一批 ↻ <span id="p5-batch-num">1/5</span></button>
+          <button class="shuffle-btn no-export" id="p5-shuffle-btn">随机换一批 ↻</button>
         </div>
 
         <!-- 带图散落电影画片票根（自动适配横图与竖图，点击换一批切换，点票面下方出链接） -->
@@ -242,15 +244,15 @@
       </div>
     </section>
 
-    <!-- ==================== P6: 致谢 & EXTRA & 温柔结尾插图 ==================== -->
-    <section id="p6" class="poster tone-blank" data-export-card="P6_致谢与EXTRA">
+    <!-- ==================== P6: 致谢 & 特别记录 ==================== -->
+    <section id="p6" class="poster tone-blank" data-export-card="P6_致谢名单">
       <div class="poster-inner p6-inner">
         <header class="xy-topbar">
           <div class="xy-stamp ink">
             <span class="stamp-ring">CREDITS · 2026</span>
             <span class="stamp-core">致谢</span>
           </div>
-          <div class="xy-dots ink"><span>06</span><span>/</span><span>06</span></div>
+          <div class="xy-dots ink"><span>06</span><span>/</span><span>07</span></div>
         </header>
 
         <div class="p6-main">
@@ -262,26 +264,49 @@
           <!-- 统一素雅胶囊，无次数、无高亮，点击可飘出小爱心 -->
           <div class="clean-credits fade-reveal" id="p6-credits"></div>
 
-          <!-- EXTRA 板块：明面推广记录 + B-SIDE 隐藏封印彩蛋 -->
-          <div class="extra-wrap fade-reveal" id="p6-extra">
-            <div class="extra-promo">
-              <div class="extra-kicker">EXTRA · 特别记录</div>
-              <p class="extra-promo-text" id="p6-promo-text"></p>
-            </div>
+          <!-- 特别记录（朝和老师推广） -->
+          <div class="extra-promo fade-reveal">
+            <div class="extra-kicker">SPECIAL NOTE · 特别记录</div>
+            <p class="extra-promo-text" id="p6-promo-text"></p>
+          </div>
+        </div>
 
-            <div class="bside-envelope" id="bside-envelope">
-              <button class="bside-seal" id="bside-toggle" type="button">
-                <div class="bside-seal-left">
-                  <span class="bside-dot"></span>
-                  <span class="bside-label">SIDE B · AFTER HOURS</span>
-                  <span class="bside-count">09 TRACKS</span>
-                </div>
-                <span class="bside-action no-export" id="bside-action">揭开封条</span>
-              </button>
-              <div class="bside-drawer" id="bside-drawer">
-                <div class="bside-note">深夜档归档 · 仅录日文原题与作者</div>
-                <ol class="bside-list" id="bside-list"></ol>
+        <footer class="xy-foot ink">
+          <span>2026</span>
+          <span>浅草 · 汉化年终总结</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== P7: EXTRA (SIDE B 封印) & 温柔结尾插图 ==================== -->
+    <section id="p7" class="poster tone-blank" data-export-card="P7_EXTRA与结尾">
+      <div class="poster-inner p7-inner">
+        <header class="xy-topbar">
+          <div class="xy-stamp ink">
+            <span class="stamp-ring">EXTRA · 2026</span>
+            <span class="stamp-core">番外</span>
+          </div>
+          <div class="xy-dots ink"><span>07</span><span>/</span><span>07</span></div>
+        </header>
+
+        <div class="p7-top fade-reveal">
+          <div class="page-intro ink-intro" style="margin-bottom:14px;">
+            <h2>EXTRA</h2>
+            <p style="margin-bottom:0;">主目录之外的深夜档归档。</p>
+          </div>
+
+          <div class="bside-envelope" id="bside-envelope">
+            <button class="bside-seal" id="bside-toggle" type="button">
+              <div class="bside-seal-left">
+                <span class="bside-dot"></span>
+                <span class="bside-label">SIDE B · AFTER HOURS</span>
+                <span class="bside-count">09 TRACKS</span>
               </div>
+              <span class="bside-action no-export" id="bside-action">揭开封条</span>
+            </button>
+            <div class="bside-drawer" id="bside-drawer">
+              <div class="bside-note">深夜档归档 · 仅录日文原题与作者</div>
+              <ol class="bside-list" id="bside-list"></ol>
             </div>
           </div>
         </div>

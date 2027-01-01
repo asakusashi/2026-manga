@@ -356,10 +356,20 @@ body.export-mode .fade-reveal {
 .p2-tako-space { height: 185px; }
 
 /* ==================== P3 浅色双排电影胶片滚动墙 (猫恋贺图 + 青瓷和纸) ==================== */
-.film-intro { max-width: 58%; margin: 14px 0 34px; }
+.film-intro { max-width: 60%; margin: 10px 0 26px; }
 .film-kicker { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; color: var(--celadon); font-weight: 700; margin-bottom: 6px; }
 .film-intro h2 { font-size: 26px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
 .film-intro p { font-size: 12.5px; color: var(--ink-2); line-height: 1.65; }
+.film-intro .finished-note {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--celadon);
+  line-height: 1.6;
+  background: rgba(255, 255, 255, 0.7);
+  border-left: 2px solid var(--celadon);
+  padding: 5px 9px;
+  border-radius: 0 6px 6px 0;
+}
 
 .film-stage { margin: 8px -26px 20px; display: flex; flex-direction: column; gap: 14px; }
 
@@ -509,6 +519,39 @@ body.export-mode .fade-reveal {
   background: var(--ink);
   color: #fff;
   border-color: var(--ink);
+}
+
+/* 0. 二人巴士 28/32/41/57 四联宣纸墨印错落画卷 */
+.ed-bus-quad {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 12px;
+  margin-top: 14px;
+  align-items: start;
+}
+.ed-bq-item { cursor: zoom-in; position: relative; }
+.ed-bq-item:nth-child(2) { margin-top: 18px; }
+.ed-bq-item:nth-child(3) { margin-top: -12px; }
+.ed-bq-item:nth-child(4) { margin-top: 6px; }
+.ed-bq-item img {
+  width: 100%;
+  aspect-ratio: 1 / 1.42;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  display: block;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 5%, #000 80%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+}
+.ed-bq-cap {
+  display: block;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--ink-3);
+  margin-top: -4px;
 }
 
 /* 1. 半调子 31：右上柔边羽化双格 + 全幅跨页四边羽化直接印在宣纸上 */
@@ -881,7 +924,9 @@ body.export-mode .fade-reveal {
 
 /* ==================== P6 致谢（点按飘心） & EXTRA（推广+B-SIDE封印） & 温柔结尾图 ==================== */
 .p6-inner { justify-content: space-between; }
-.p6-main { margin-top: 6px; }
+.p7-inner { justify-content: space-between; }
+.p7-top { margin-top: 6px; }
+.p6-main { margin-top: 10px; }
 .ink-intro h2 { font-family: var(--serif); font-size: 26px; font-weight: 700; margin-bottom: 6px; }
 .ink-intro p { font-size: 13px; color: var(--ink-2); margin-bottom: 20px; }
 .tap-hint { font-size: 11.5px; color: var(--ink-3); }
