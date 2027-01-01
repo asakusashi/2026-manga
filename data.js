@@ -3401,6 +3401,14 @@ window.ARCHIVE_2026 = {
       ]
     },
     {
+      "name": "不署名",
+      "count": 11,
+      "roles": [
+        "SFX字体",
+        "特殊手写"
+      ]
+    },
+    {
       "name": "凯露酱的猫",
       "count": 10,
       "roles": [
