@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light dark;
   --ink: #181a1c;
   --ink-2: #50555c;
   --ink-3: #8c9198;
@@ -935,7 +936,14 @@ body.export-mode .fade-reveal {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 9px;
-  margin-bottom: 26px;
+  margin-bottom: 18px;
+}
+.credits-subnote {
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.75;
+  margin-bottom: 22px;
+  padding-left: 2px;
 }
 .cc-pill {
   position: relative;
@@ -1256,6 +1264,7 @@ body.export-mode .fade-reveal {
 .modal-ep-pill:hover { border-color: var(--sky); color: var(--sky); }
 
 /* 导出模式：公开长图默认呈现极简静默长尾 + 柔和融入背景的结尾图（B面列表不展开） */
+body.export-mode { color-scheme: light; }
 body.export-mode .no-export { display: none !important; }
 body.export-mode .deck { max-width: 540px; margin: 0; gap: 0; }
 body.export-mode .poster { border-radius: 0; box-shadow: none; }
@@ -1266,3 +1275,248 @@ body.export-mode .bside-top-bar,
 body.export-mode .bside-list { display: none !important; }
 body.export-mode .tail-bridge { padding: 190px 0 110px; gap: 22px; }
 body.export-mode .blend-ending { opacity: 1 !important; animation: none !important; }
+
+/* ==================== 简洁柔和深色模式适配 (prefers-color-scheme: dark) ==================== */
+@media (prefers-color-scheme: dark) {
+  html { background: #0f1114; }
+  body:not(.export-mode) {
+    --ink: #eceae4;
+    --ink-2: #b5b2aa;
+    --ink-3: #83817a;
+    --coral: #e2806d;
+    --coral-bg: #1b1817;
+    --sky: #6eb5d6;
+    --sky-bg: #141a1e;
+    --celadon: #6fa6ac;
+    --celadon-bg: #141b1b;
+    --warm: #d69468;
+    --warm-bg: #1b1815;
+    --paper-bg: #191816;
+    --blank-bg: #171719;
+    background: #0f1114;
+    color: var(--ink);
+  }
+
+  body:not(.export-mode) .top-nav {
+    background: rgba(20, 22, 26, 0.88);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+
+  body:not(.export-mode) .poster {
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  body:not(.export-mode) .dot-pattern { opacity: 0.3; }
+
+  /* 顶部印章与页码胶囊 */
+  body:not(.export-mode) .xy-stamp {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+  body:not(.export-mode) .xy-stamp.coral   { border-color: rgba(226, 128, 109, 0.42); }
+  body:not(.export-mode) .xy-stamp.sky     { border-color: rgba(110, 181, 214, 0.42); }
+  body:not(.export-mode) .xy-stamp.celadon { border-color: rgba(111, 166, 172, 0.42); }
+  body:not(.export-mode) .xy-stamp.warm    { border-color: rgba(214, 148, 104, 0.42); }
+  body:not(.export-mode) .xy-stamp.ink .stamp-core { background: rgba(236, 234, 228, 0.18); color: #eceae4; }
+
+  body:not(.export-mode) .xy-dots {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+  body:not(.export-mode) .xy-dots.coral   { border-color: rgba(226, 128, 109, 0.38); }
+  body:not(.export-mode) .xy-dots.sky     { border-color: rgba(110, 181, 214, 0.38); }
+  body:not(.export-mode) .xy-dots.celadon {
+    background: rgba(20, 27, 27, 0.78);
+    border-color: rgba(111, 166, 172, 0.48);
+  }
+  body:not(.export-mode) .xy-dots.warm    { border-color: rgba(214, 148, 104, 0.38); }
+
+  /* 三张新年贺图：关闭 multiply 防止暗底吃掉线条，按实际画幅精准收边或圆角相框自然融入 */
+  body:not(.export-mode) .hero-art-fade {
+    mix-blend-mode: normal;
+    filter: brightness(0.84) contrast(1.03);
+  }
+  body:not(.export-mode) .hero-art-p1-bus {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 386px;
+    height: 516px;
+    bottom: 44px;
+    opacity: 0.9;
+    -webkit-mask-image:
+      linear-gradient(to top, transparent 0%, rgba(0,0,0,0.96) 7%, rgba(0,0,0,0.96) 66%, transparent 84%),
+      linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to top, rgba(0,0,0,0.96) 66%, transparent 84%);
+  }
+  body:not(.export-mode) .hero-art-p2-tako {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: 50px;
+    width: 332px;
+    height: 218px;
+    background-size: cover;
+    border-radius: 14px;
+    border: 1px solid rgba(110, 181, 214, 0.24);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+    opacity: 0.92;
+    filter: brightness(0.83) saturate(0.95);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  body:not(.export-mode) .hero-art-p3-neko {
+    opacity: 0.56;
+    -webkit-mask-image:
+      linear-gradient(to left, transparent 0%, rgba(0,0,0,0.88) 8%, rgba(0,0,0,0.82) 44%, rgba(0,0,0,0.3) 76%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 14%, rgba(0,0,0,0.85) 60%, transparent 94%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to left, rgba(0,0,0,0.85) 44%, transparent 100%);
+  }
+
+  /* P1 & P2 卡片与进度条 */
+  body:not(.export-mode) .p1-badge-pill {
+    background: rgba(27, 24, 23, 0.82);
+    border-color: rgba(226, 128, 109, 0.34);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  }
+  body:not(.export-mode) .soft-card,
+  body:not(.export-mode) .plat-card {
+    background: rgba(255, 255, 255, 0.055);
+    border-color: rgba(110, 181, 214, 0.22);
+    box-shadow: none;
+  }
+  body:not(.export-mode) .xr-track { background: rgba(255, 255, 255, 0.1); }
+  body:not(.export-mode) .xb-bar { background: rgba(110, 181, 214, 0.36); }
+
+  /* P3 胶片墙与底部名录 */
+  body:not(.export-mode) .film-strip.light-reel {
+    background: #202829;
+    border-color: rgba(111, 166, 172, 0.22);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  }
+  body:not(.export-mode) .film-sprockets {
+    background-image: repeating-linear-gradient(
+      to right,
+      transparent 0px,
+      transparent 8px,
+      rgba(255, 255, 255, 0.16) 8px,
+      rgba(255, 255, 255, 0.16) 18px,
+      transparent 18px,
+      transparent 28px
+    );
+  }
+  body:not(.export-mode) .film-frame {
+    background: #141819;
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+  }
+  body:not(.export-mode) .film-frame-img { filter: brightness(0.92); }
+  body:not(.export-mode) .roster-pill {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(111, 166, 172, 0.24);
+  }
+
+  /* P4 高光特辑：关闭 multiply，柔和降亮保留清晰黑白漫画线条与羽化边缘 */
+  body:not(.export-mode) .tone-paper {
+    background-color: #191816;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 250, 240, 0.02) 0px,
+        rgba(255, 250, 240, 0.02) 1px,
+        transparent 1px,
+        transparent 4px
+      ),
+      radial-gradient(ellipse 80% 45% at 50% 0%, rgba(255, 252, 244, 0.04), transparent 70%);
+  }
+  body:not(.export-mode) .ed-header { border-bottom-color: rgba(255, 255, 255, 0.12); }
+  body:not(.export-mode) .ed-split-copy,
+  body:not(.export-mode) .ed-bleed-split.reverse .ed-split-copy {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  body:not(.export-mode) .ed-link-pill {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: var(--ink-2);
+  }
+  body:not(.export-mode) .ed-link-pill:hover {
+    background: var(--ink);
+    color: #16171a;
+    border-color: var(--ink);
+  }
+  body:not(.export-mode) .ed-bq-item img,
+  body:not(.export-mode) .ed-mini-duo img,
+  body:not(.export-mode) .ed-spread-img,
+  body:not(.export-mode) .ed-gt-item img,
+  body:not(.export-mode) .ed-feather-panel {
+    mix-blend-mode: normal;
+    filter: brightness(0.84) contrast(1.04);
+  }
+
+  /* P5 短篇散落画片票根 */
+  body:not(.export-mode) .shuffle-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(214, 148, 104, 0.44);
+  }
+  body:not(.export-mode) .shuffle-btn:hover {
+    background: var(--warm);
+    color: #191613;
+  }
+  body:not(.export-mode) .cinema-desk {
+    background: rgba(255, 255, 255, 0.035);
+    border-color: rgba(214, 148, 104, 0.18);
+  }
+  body:not(.export-mode) .photo-stub {
+    background: #23201c;
+    border-color: rgba(214, 148, 104, 0.3);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  }
+  body:not(.export-mode) .photo-stub.tone-b {
+    background: #1c2226;
+    border-color: rgba(110, 181, 214, 0.3);
+  }
+  body:not(.export-mode) .photo-stub.tone-c {
+    background: #1b2321;
+    border-color: rgba(111, 166, 172, 0.3);
+  }
+  body:not(.export-mode) .ps-visual { background: #131210; }
+  body:not(.export-mode) .ps-visual img { filter: brightness(0.92); }
+  body:not(.export-mode) .ps-pg {
+    background: rgba(20, 20, 22, 0.86);
+    color: #eceae4;
+  }
+  body:not(.export-mode) .exhibit-inspector {
+    background: #23201c;
+    box-shadow: none;
+  }
+
+  /* P6 致谢胶囊与结语框 */
+  body:not(.export-mode) .cc-pill {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.14);
+    color: var(--ink);
+  }
+  body:not(.export-mode) .cc-pill:hover {
+    background: rgba(226, 128, 109, 0.14);
+    border-color: rgba(226, 128, 109, 0.48);
+  }
+  body:not(.export-mode) .closing-note-box {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    border-left-color: rgba(236, 234, 228, 0.52);
+  }
+
+  /* 弹窗 */
+  body:not(.export-mode) .modal-card {
+    background: #1d1f23;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  body:not(.export-mode) .modal-ep-pill {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.14);
+    color: var(--ink-2);
+  }
+}

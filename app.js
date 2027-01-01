@@ -328,7 +328,10 @@
     });
   });
 
-  // P6 2026 完结与 2027 结语 + P7 极简纯黑一划展开（支持拖拽向右划或直接点击）
+  // P6 Gemini 附言 & 2026 完坑与 2027 结语 + P7 极简纯黑一划展开（支持拖拽向右划或直接点击）
+  const geminiEl = document.getElementById("p6-gemini-note");
+  if (geminiEl) geminiEl.textContent = extra.gemini_note || "";
+
   const closingEl = document.getElementById("p6-closing-note");
   if (closingEl) closingEl.textContent = extra.closing_note || "";
 
