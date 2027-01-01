@@ -278,45 +278,79 @@
       </div>
     </section>
 
-    <!-- ==================== P7: EXTRA (SIDE B 封印) & 温柔结尾插图 ==================== -->
-    <section id="p7" class="poster tone-blank" data-export-card="P7_EXTRA与结尾">
+    <!-- ==================== P7: 深夜暗室 EXTRA（撕封条动画）& 惊喜彩蛋结尾 ==================== -->
+    <section id="p7" class="poster tone-midnight" data-export-card="P7_EXTRA与惊喜结尾">
+      <div class="midnight-grain"></div>
+      <div class="midnight-glow"></div>
+
       <div class="poster-inner p7-inner">
         <header class="xy-topbar">
-          <div class="xy-stamp ink">
+          <div class="xy-stamp night">
             <span class="stamp-ring">EXTRA · 2026</span>
             <span class="stamp-core">番外</span>
           </div>
-          <div class="xy-dots ink"><span>07</span><span>/</span><span>07</span></div>
+          <div class="xy-dots night"><span>07</span><span>/</span><span>07</span></div>
         </header>
 
-        <div class="p7-top fade-reveal">
-          <div class="page-intro ink-intro" style="margin-bottom:14px;">
-            <h2>EXTRA</h2>
-            <p style="margin-bottom:0;">主目录之外的深夜档归档。</p>
+        <!-- 顶部氛围引语 -->
+        <div class="night-intro fade-reveal">
+          <div class="night-kicker">AFTER HOURS · SIDE B</div>
+          <h2>夜深之后</h2>
+          <p>正片到此结束。如果你愿意多停留一会儿，这里还封存着今年另外九篇记录。</p>
+        </div>
+
+        <!-- 物理感撕封条档案盒 -->
+        <div class="seal-vault fade-reveal" id="seal-vault">
+          <!-- 撕裂前覆盖层：左右两段可撕裂封条 + 中央朱红火漆印 -->
+          <div class="seal-cover" id="seal-cover" role="button" tabindex="0" aria-label="点击撕开封条">
+            <div class="seal-ribbon-wrap">
+              <div class="seal-half seal-left">
+                <span>CONFIDENTIAL · SIDE B</span>
+              </div>
+              <div class="seal-half seal-right">
+                <span>09 TRACKS · 2026</span>
+              </div>
+              <div class="wax-seal">
+                <span class="wax-inner">封</span>
+              </div>
+            </div>
+            <div class="seal-prompt no-export">轻触火漆 · 撕开封条</div>
           </div>
 
-          <div class="bside-envelope" id="bside-envelope">
-            <button class="bside-seal" id="bside-toggle" type="button">
-              <div class="bside-seal-left">
-                <span class="bside-dot"></span>
-                <span class="bside-label">SIDE B · AFTER HOURS</span>
-                <span class="bside-count">09 TRACKS</span>
+          <!-- 撕开后逐行浮现的深夜档案内容 -->
+          <div class="vault-content" id="vault-content">
+            <div class="vault-head">
+              <div>
+                <span class="vault-dot"></span>
+                <span class="vault-title">SIDE B · AFTER HOURS</span>
               </div>
-              <span class="bside-action no-export" id="bside-action">揭开封条</span>
-            </button>
-            <div class="bside-drawer" id="bside-drawer">
-              <div class="bside-note">深夜档归档 · 仅录日文原题与作者</div>
-              <ol class="bside-list" id="bside-list"></ol>
+              <button class="reseal-btn no-export" id="reseal-btn" type="button">重新封存</button>
             </div>
+            <div class="bside-note">深夜档归档 · 仅录日文原题与作者</div>
+            <ol class="bside-list" id="bside-list"></ol>
           </div>
         </div>
 
-        <!-- 结尾温柔漫画插图：宣纸墨印四周柔边羽化收尾 -->
-        <figure class="ending-panel-wrap fade-reveal" data-zoom="assets/hero/ending_panel.jpg" data-cap="2026 → 2027">
-          <img class="ending-panel-img" src="assets/hero/ending_panel.jpg" alt="2026 结尾画面" />
-        </figure>
+        <!-- 多滑一截的呼吸长尾过渡（微博导出长图时自动拉长留白，制造“多拉一点出彩蛋”惊喜） -->
+        <div class="tail-bridge fade-reveal">
+          <span class="tail-dot"></span>
+          <span class="tail-dot"></span>
+          <span class="tail-dot"></span>
+          <div class="tail-cue">再往下一点 · 最后一格</div>
+        </div>
 
-        <footer class="xy-foot ink">
+        <!-- 压轴惊喜彩蛋：暗室银幕柔光显影 -->
+        <div class="cinema-egg fade-reveal" id="cinema-egg">
+          <div class="egg-curtain no-export" id="egg-curtain">
+            <button class="egg-light-btn" id="egg-light-btn" type="button">✦ 点亮最后一格</button>
+          </div>
+          <figure class="egg-screen" id="egg-screen" data-zoom="assets/hero/ending_panel.jpg" data-cap="2026 → 2027">
+            <img class="egg-img" src="assets/hero/ending_panel.jpg" alt="2026 结尾彩蛋" />
+          </figure>
+          <div class="egg-caption">2026 → 2027 · 愿我们都在同一个次元相遇</div>
+        </div>
+
+        <footer class="xy-foot night">
           <span>2026</span>
           <span>浅草 · 汉化年终总结</span>
         </footer>

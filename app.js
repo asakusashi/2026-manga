@@ -328,27 +328,49 @@
     });
   });
 
-  // EXTRA 明面推广 + B-SIDE 封印抽屉
+  // EXTRA 明面推广 + P7 物理撕封条动画 + 暗室惊喜彩蛋点亮
   document.getElementById("p6-promo-text").textContent = extra.promo_text || "";
   const bsideListEl = document.getElementById("bside-list");
   bsideListEl.innerHTML = (extra.bside_tracks || [])
     .map(
       (t, i) => `
-      <li>
+      <li style="--idx:${i}">
         <span class="bs-title"><span class="bs-idx">${String(i + 1).padStart(2, "0")}</span>${t.jp}</span>
         <span class="bs-author">${t.author}</span>
       </li>`
     )
     .join("");
 
-  const bsideEnv = document.getElementById("bside-envelope");
-  const bsideToggle = document.getElementById("bside-toggle");
-  const bsideAction = document.getElementById("bside-action");
-  if (bsideToggle && bsideEnv) {
-    bsideToggle.addEventListener("click", () => {
-      const open = bsideEnv.classList.toggle("open");
-      if (bsideAction) bsideAction.textContent = open ? "合上封条" : "揭开封条";
+  const sealVault = document.getElementById("seal-vault");
+  const sealCover = document.getElementById("seal-cover");
+  const resealBtn = document.getElementById("reseal-btn");
+  const cinemaEgg = document.getElementById("cinema-egg");
+  const eggLightBtn = document.getElementById("egg-light-btn");
+
+  if (sealCover && sealVault) {
+    const tearSeal = () => {
+      sealVault.classList.add("unsealed");
+    };
+    sealCover.addEventListener("click", tearSeal);
+    sealCover.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        tearSeal();
+      }
     });
+  }
+  if (resealBtn && sealVault) {
+    resealBtn.addEventListener("click", () => {
+      sealVault.classList.remove("unsealed");
+    });
+  }
+  if (eggLightBtn && cinemaEgg) {
+    eggLightBtn.addEventListener("click", () => {
+      cinemaEgg.classList.add("lit");
+    });
+  }
+  if (isExport && cinemaEgg) {
+    cinemaEgg.classList.add("lit");
   }
 
   // ==================== 详情弹窗 ====================
