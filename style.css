@@ -15,7 +15,8 @@
   --blank-bg: #f7f7f5;    /* P6 致谢留白：极简素白 */
 
   --sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, sans-serif;
-  --serif: "Songti SC", "STSong", "Hiragino Mincho ProN", "Noto Serif SC", Georgia, serif;
+  --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "PingFang SC", -apple-system, serif;
+  --serif-jp: "Hiragino Mincho ProN", "YuMincho", "Songti SC", "Noto Serif JP", serif;
   --mono: "SF Mono", "JetBrains Mono", Menlo, monospace;
 }
 
@@ -834,7 +835,7 @@ body.export-mode .fade-reveal {
 .photo-stub.is-landscape .ps-stub-foot::after  { top: auto; bottom: -13px; left: -6px; right: auto; }
 
 .ps-jp {
-  font-family: var(--serif);
+  font-family: var(--serif-jp);
   font-size: 12.5px;
   font-weight: 800;
   color: var(--ink);
@@ -1262,7 +1263,7 @@ body.export-mode .fade-reveal {
   to { opacity: 1; transform: none; }
 }
 .bside-list li:last-child { border-bottom: none; }
-.bs-title { font-family: var(--serif); color: rgba(244, 241, 234, 0.9); font-weight: 400; line-height: 1.45; }
+.bs-title { font-family: var(--serif-jp); color: rgba(244, 241, 234, 0.9); font-weight: 400; line-height: 1.45; }
 .bs-idx { font-family: var(--mono); font-size: 9.5px; color: rgba(233, 230, 222, 0.35); margin-right: 8px; }
 .bs-author { font-size: 10.5px; color: rgba(233, 230, 222, 0.45); white-space: nowrap; flex-shrink: 0; }
 
