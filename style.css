@@ -1415,3 +1415,169 @@ body.export-p6-p7 .tail-bridge {
   padding: 76px 0 54px;
   gap: 14px;
 }
+
+.nowrap { white-space: nowrap; }
+
+/* ==================== 手机端窄屏响应式优化（保持关键行单行不折行、字号舒适、零溢出） ==================== */
+@media (max-width: 520px) {
+  body:not(.export-mode) .nav-inner {
+    padding: 9px 12px;
+    gap: 8px;
+  }
+  body:not(.export-mode) .nav-brand {
+    font-size: 13px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  body:not(.export-mode) .nav-brand span { display: none; }
+  body:not(.export-mode) .nav-links {
+    gap: 9px;
+    font-size: 11.5px;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  body:not(.export-mode) .nav-links::-webkit-scrollbar { display: none; }
+  body:not(.export-mode) .nav-links a { flex-shrink: 0; }
+
+  body:not(.export-mode) .deck {
+    margin: 12px auto 48px;
+    padding: 0 8px;
+    gap: 18px;
+  }
+  body:not(.export-mode) .poster {
+    min-height: 0;
+    border-radius: 14px;
+  }
+  body:not(.export-mode) .poster-inner {
+    min-height: 0;
+    padding: 20px 16px 20px;
+  }
+
+  /* P1 首页：压缩边距与字号，数据胶囊单行舒展不折行 */
+  body:not(.export-mode) .p1-year { font-size: 56px; }
+  body:not(.export-mode) .p1-title { font-size: 42px; margin-bottom: 10px; }
+  body:not(.export-mode) .p1-sub { font-size: 13px; }
+  body:not(.export-mode) .p1-vertical-row {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 12px;
+    margin-top: 14px;
+    margin-bottom: 310px;
+  }
+  body:not(.export-mode) .p1-badge-pill {
+    order: -1;
+    width: 100%;
+    justify-content: center;
+    padding: 7px 8px;
+    font-size: 10.5px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  body:not(.export-mode) .p1-badge-pill strong { font-size: 12px; }
+  body:not(.export-mode) .v-text { font-size: 11px; line-height: 1.6; }
+  body:not(.export-mode) .hero-art-p1-bus {
+    left: 10px;
+    right: 10px;
+    bottom: 26px;
+    height: 360px;
+  }
+
+  /* P2 数据总览：确保主标题、副标题、分工和三平台卡清爽不乱换行 */
+  body:not(.export-mode) .story-line { font-size: 16px; }
+  body:not(.export-mode) .ink-num { font-size: 20px; }
+  body:not(.export-mode) .story-line.muted { font-size: 11.5px; }
+  body:not(.export-mode) .soft-card { padding: 12px 12px; }
+  body:not(.export-mode) .sc-head { font-size: 12px; }
+  body:not(.export-mode) .sky-tag { font-size: 10px; white-space: nowrap; }
+  body:not(.export-mode) .xr-top { font-size: 11px; gap: 6px; }
+  body:not(.export-mode) .xr-top strong { font-size: 11px; white-space: nowrap; }
+  body:not(.export-mode) .platform-grid { gap: 6px; }
+  body:not(.export-mode) .plat-card { padding: 9px 6px; }
+  body:not(.export-mode) .plat-main { font-size: 10.5px; line-height: 1.45; }
+  body:not(.export-mode) .plat-main strong { font-size: 11.5px; }
+  body:not(.export-mode) .plat-sub { font-size: 9.5px; line-height: 1.45; }
+  body:not(.export-mode) .p2-tako-space { height: 168px; }
+  body:not(.export-mode) .hero-art-p2-tako { height: 185px; bottom: 38px; }
+
+  /* P3 连载页：缩小右上贺图避免遮字 */
+  body:not(.export-mode) .hero-art-p3-neko {
+    width: 210px;
+    height: 250px;
+    top: 20px;
+    right: -8px;
+    opacity: 0.72;
+  }
+  body:not(.export-mode) .film-intro { max-width: 60%; margin: 6px 0 20px; }
+  body:not(.export-mode) .film-intro h2 { font-size: 21px; }
+  body:not(.export-mode) .film-intro p { font-size: 11.5px; }
+  body:not(.export-mode) .film-stage { margin: 6px -16px 16px; }
+  body:not(.export-mode) .film-frame { width: 96px; }
+  body:not(.export-mode) .roster-pill { font-size: 10px; padding: 2px 7px; }
+
+  /* P4 高光单话特辑：保证短台词单行展示、话数按钮成排对齐 */
+  body:not(.export-mode) .p4-editorial { padding: 20px 16px 24px; }
+  body:not(.export-mode) .ed-header h2 { font-size: 21px; }
+  body:not(.export-mode) .ed-stream { gap: 38px; }
+  body:not(.export-mode) .ed-quote { font-size: 17px; line-height: 1.42; }
+  body:not(.export-mode) .ed-sub { font-size: 9.5px; }
+  body:not(.export-mode) .ed-links { gap: 5px; }
+  body:not(.export-mode) .ed-link-pill { font-size: 9.5px; padding: 2px 7px; white-space: nowrap; }
+
+  /* NO.02 半调子：窄屏下文字全宽置顶单行显示，双格小图放下方与跨页自然衔接 */
+  body:not(.export-mode) .ed-bandiaozi-top {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  body:not(.export-mode) .ed-mini-duo {
+    max-width: 240px;
+    margin-left: auto;
+  }
+  body:not(.export-mode) .ed-spread-bleed {
+    width: calc(100% + 32px);
+    margin-left: -16px;
+  }
+
+  /* NO.04 & NO.05 左右分栏：放宽文字区宽度，避免「下学期见啰」被挤折行 */
+  body:not(.export-mode) .ed-bleed-split {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 10px;
+    margin-left: -16px;
+  }
+  body:not(.export-mode) .ed-bleed-split.reverse {
+    grid-template-columns: 1fr 1.1fr;
+    margin-left: 0;
+    margin-right: -16px;
+  }
+  body:not(.export-mode) .ed-bleed-split .ed-quote { font-size: 15.5px; }
+  body:not(.export-mode) .ed-split-copy { padding-left: 10px; }
+  body:not(.export-mode) .ed-bleed-split.reverse .ed-split-copy { padding-right: 10px; }
+
+  /* P5 短篇目录：标题与索引项紧凑单行 */
+  body:not(.export-mode) .os-head h2 { font-size: 21px; }
+  body:not(.export-mode) .shuffle-btn { font-size: 11px; padding: 4px 10px; white-space: nowrap; }
+  body:not(.export-mode) .cinema-desk { padding: 14px 10px 12px; }
+  body:not(.export-mode) .scattered-tickets { gap: 14px 10px; }
+  body:not(.export-mode) .ps-jp { font-size: 11.5px; }
+  body:not(.export-mode) .ps-cn { font-size: 10px; }
+  body:not(.export-mode) .xy-mini-index {
+    gap: 4px 8px;
+    font-size: 9.5px;
+  }
+  body:not(.export-mode) .xy-mini-index a {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* P6 致谢与 P7 EXTRA：提示语自然折行、出血边距对齐 */
+  body:not(.export-mode) .credits-header p { font-size: 11.5px; }
+  body:not(.export-mode) .tap-hint { display: block; margin-top: 3px; }
+  body:not(.export-mode) .cc-pill { font-size: 11.5px; padding: 5px 12px; }
+  body:not(.export-mode) .cc-pill.is-gemini { font-size: 12px; padding: 6px 15px 6px 11px; }
+  body:not(.export-mode) .closing-note-text { font-size: 12px; }
+  body:not(.export-mode) .bside-list li { font-size: 11px; gap: 8px; }
+  body:not(.export-mode) .bs-author { font-size: 10px; }
+  body:not(.export-mode) .blend-ending { margin: 0 -16px 8px; }
+}
