@@ -308,21 +308,25 @@
     .map((o, i) => `<a href="${o.url}" target="_blank">${String(i + 1).padStart(2, "0")}. ${o.work}（${o.pages}p）</a>`)
     .join("");
 
-  // ==================== P6 致谢（点按飘小爱心互动） & EXTRA（推广 + B-SIDE 封印） ====================
-  const geminiSvg = `<svg class="gemini-star" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="geminiGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4285F4"/><stop offset="52%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#D96570"/></linearGradient></defs><path fill="url(#geminiGrad)" d="M12 1.5C12 7.3 7.3 12 1.5 12C7.3 12 12 16.7 12 22.5C12 16.7 16.7 12 22.5 12C16.7 12 12 7.3 12 1.5Z"/></svg>`;
+  // ==================== P6 致谢（点按飘小爱心互动） & Gemini 高光徽章 ====================
+  const geminiSvg = `<svg class="gemini-star" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="geminiGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#60A5FA"/><stop offset="52%" stop-color="#B388EB"/><stop offset="100%" stop-color="#F07D89"/></linearGradient></defs><path fill="url(#geminiGrad)" d="M12 1.5C12 7.3 7.3 12 1.5 12C7.3 12 12 16.7 12 22.5C12 16.7 16.7 12 22.5 12C16.7 12 12 7.3 12 1.5Z"/></svg>`;
   const creditsEl = document.getElementById("p6-credits");
-  creditsEl.innerHTML = credits
-    .map((c) => {
-      if (c.name === "Gemini") {
-        return `<button type="button" class="cc-pill is-gemini">${geminiSvg}<span class="gemini-word">Gemini</span></button>`;
-      }
-      return `<button type="button" class="cc-pill">${c.name}</button>`;
-    })
+  const geminiSlotEl = document.getElementById("p6-gemini-slot");
+  const humanCredits = credits.filter((c) => c.name !== "Gemini");
+  creditsEl.innerHTML = humanCredits
+    .map((c) => `<button type="button" class="cc-pill">${c.name}</button>`)
     .join("");
+  if (geminiSlotEl) {
+    geminiSlotEl.innerHTML = `
+      <span class="gemini-line"></span>
+      <button type="button" class="cc-pill is-gemini">${geminiSvg}<span class="gemini-word">Gemini</span></button>
+      <span class="gemini-line"></span>
+    `;
+  }
 
   const heartIcons = ["♥", "♡", "♥"];
   const geminiIcons = ["✦", "♥", "✦"];
-  creditsEl.querySelectorAll(".cc-pill").forEach((pill) => {
+  document.querySelectorAll("#p6 .cc-pill").forEach((pill) => {
     pill.addEventListener("click", () => {
       pill.classList.remove("pop");
       void pill.offsetWidth;
@@ -348,10 +352,7 @@
     });
   });
 
-  // P6 Gemini 附言 & 2026 完坑与 2027 结语 + P7 极简纯黑一划展开（支持拖拽向右划或直接点击）
-  const geminiEl = document.getElementById("p6-gemini-note");
-  if (geminiEl) geminiEl.textContent = extra.gemini_note || "";
-
+  // P6 2026 完坑与 2027 结语 + P7 极简纯黑一划展开（支持拖拽向右划或直接点击）
   const closingEl = document.getElementById("p6-closing-note");
   if (closingEl) closingEl.textContent = extra.closing_note || "";
 
