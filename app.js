@@ -271,43 +271,64 @@
     });
   }
 
-  document.getElementById("p5-tickets").innerHTML = featured_oneshots
+  // 底部 17 篇完整索引全部带微博超链接（去掉箭头）
+  document.getElementById("p5-index").innerHTML = oneshots
+    .map((o, i) => `<a href="${o.url}" target="_blank">${String(i + 1).padStart(2, "0")}. ${o.work}（${o.pages}p）</a>`)
+    .join("");
+
+  // ==================== P6 致谢（点按飘小爱心互动） & EXTRA（推广 + B-SIDE 封印） ====================
+  const creditsEl = document.getElementById("p6-credits");
+  creditsEl.innerHTML = credits
+    .map((c) => `<button type="button" class="cc-pill">${c.name}</button>`)
+    .join("");
+
+  const heartIcons = ["♥", "♡", "♥"];
+  creditsEl.querySelectorAll(".cc-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      pill.classList.remove("pop");
+      void pill.offsetWidth;
+      pill.classList.add("pop");
+      setTimeout(() => pill.classList.remove("pop"), 220);
+
+      const count = 2 + Math.floor(Math.random() * 2);
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement("span");
+        h.className = "heart-float";
+        h.textContent = heartIcons[i % heartIcons.length];
+        const dx = (Math.random() * 36 - 18).toFixed(0);
+        const dxEnd = (Number(dx) + (Math.random() * 26 - 13)).toFixed(0);
+        h.style.setProperty("--hx", `calc(-50% + ${dx}px)`);
+        h.style.setProperty("--hx-end", `calc(-50% + ${dxEnd}px)`);
+        h.style.fontSize = `${11 + Math.floor(Math.random() * 6)}px`;
+        h.style.animationDelay = `${i * 75}ms`;
+        pill.appendChild(h);
+        setTimeout(() => h.remove(), 1100);
+      }
+    });
+  });
+
+  // EXTRA 明面推广 + B-SIDE 封印抽屉
+  document.getElementById("p6-promo-text").textContent = extra.promo_text || "";
+  const bsideListEl = document.getElementById("bside-list");
+  bsideListEl.innerHTML = (extra.bside_tracks || [])
     .map(
-      (fo) => `
-      <article class="ticket-card">
-        <div class="ticket-thumb" data-zoom="${fo.image}" data-cap="${fo.work}">
-          <img src="${fo.image}" alt="${fo.work}" />
-        </div>
-        <div class="ticket-body">
-          <div class="ticket-top">
-            <a href="${fo.url}" target="_blank" class="ticket-title">${fo.work}</a>
-            <span class="ticket-meta">${fo.pages}p · ${fo.reposts}转</span>
-          </div>
-          <div class="ticket-jp">${fo.jp} · ${fo.author}</div>
-          <p class="ticket-desc">${fo.comment}</p>
-        </div>
-      </article>`
+      (t, i) => `
+      <li>
+        <span class="bs-title"><span class="bs-idx">${String(i + 1).padStart(2, "0")}</span>${t.jp}</span>
+        <span class="bs-author">${t.author}</span>
+      </li>`
     )
     .join("");
 
-  // 底部 17 篇完整索引全部带微博超链接
-  document.getElementById("p5-index").innerHTML = oneshots
-    .map((o, i) => `<a href="${o.url}" target="_blank">${String(i + 1).padStart(2, "0")}. ${o.work}（${o.pages}p）↗</a>`)
-    .join("");
-
-  // ==================== P6 致谢（无次数、无高亮，按频次静默排序） ====================
-  document.getElementById("p6-credits").innerHTML = credits
-    .map((c) => `<span class="cc-pill">${c.name}</span>`)
-    .join("");
-
-  document.getElementById("p6-extra-hint").textContent = extra.hint;
-  const secEl = document.getElementById("p6-extra-secret");
-  secEl.textContent = extra.secret_text;
-  const exBtn = document.getElementById("p6-extra-btn");
-  exBtn.addEventListener("click", () => {
-    const open = secEl.classList.toggle("open");
-    exBtn.textContent = open ? "收起" : "展开";
-  });
+  const bsideEnv = document.getElementById("bside-envelope");
+  const bsideToggle = document.getElementById("bside-toggle");
+  const bsideAction = document.getElementById("bside-action");
+  if (bsideToggle && bsideEnv) {
+    bsideToggle.addEventListener("click", () => {
+      const open = bsideEnv.classList.toggle("open");
+      if (bsideAction) bsideAction.textContent = open ? "合上封条" : "揭开封条";
+    });
+  }
 
   // ==================== 详情弹窗 ====================
   const modal = document.getElementById("series-modal");

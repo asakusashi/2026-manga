@@ -232,11 +232,7 @@
           <div class="exhibit-inspector no-export" id="p5-inspector"></div>
         </div>
 
-        <!-- 横幅书签票根样式 · 精选三篇 -->
-        <div class="ticket-sec-label fade-reveal">SELECTED · 精选三篇</div>
-        <div class="ticket-stack fade-reveal" id="p5-tickets"></div>
-
-        <!-- 17 篇完整索引（全部带微博超链接） -->
+        <!-- 17 篇完整索引（全部带微博超链接，无箭头） -->
         <div class="xy-mini-index fade-reveal" id="p5-index"></div>
 
         <footer class="xy-foot warm">
@@ -246,7 +242,7 @@
       </div>
     </section>
 
-    <!-- ==================== P6: 致谢 & EXTRA (背景留空，干净素雅) ==================== -->
+    <!-- ==================== P6: 致谢 & EXTRA & 温柔结尾插图 ==================== -->
     <section id="p6" class="poster tone-blank" data-export-card="P6_致谢与EXTRA">
       <div class="poster-inner p6-inner">
         <header class="xy-topbar">
@@ -260,19 +256,40 @@
         <div class="p6-main">
           <div class="page-intro ink-intro fade-reveal">
             <h2>致谢</h2>
-            <p>感谢 2026 年一起完成这些汉化作品的各位伙伴：</p>
+            <p>感谢 2026 年一起完成这些汉化作品的各位伙伴：<span class="tap-hint no-export">（点点名字试试）</span></p>
           </div>
 
-          <!-- 统一素雅胶囊，无次数、无特殊高亮，按合作频次静默排序 -->
+          <!-- 统一素雅胶囊，无次数、无高亮，点击可飘出小爱心 -->
           <div class="clean-credits fade-reveal" id="p6-credits"></div>
 
-          <div class="clean-extra fade-reveal" id="p6-extra">
-            <div class="clean-extra-tag">EXTRA</div>
-            <p class="clean-extra-hint" id="p6-extra-hint"></p>
-            <button class="clean-extra-btn no-export" id="p6-extra-btn">展开</button>
-            <div class="clean-extra-secret" id="p6-extra-secret"></div>
+          <!-- EXTRA 板块：明面推广记录 + B-SIDE 隐藏封印彩蛋 -->
+          <div class="extra-wrap fade-reveal" id="p6-extra">
+            <div class="extra-promo">
+              <div class="extra-kicker">EXTRA · 特别记录</div>
+              <p class="extra-promo-text" id="p6-promo-text"></p>
+            </div>
+
+            <div class="bside-envelope" id="bside-envelope">
+              <button class="bside-seal" id="bside-toggle" type="button">
+                <div class="bside-seal-left">
+                  <span class="bside-dot"></span>
+                  <span class="bside-label">SIDE B · AFTER HOURS</span>
+                  <span class="bside-count">09 TRACKS</span>
+                </div>
+                <span class="bside-action no-export" id="bside-action">揭开封条</span>
+              </button>
+              <div class="bside-drawer" id="bside-drawer">
+                <div class="bside-note">深夜档归档 · 仅录日文原题与作者</div>
+                <ol class="bside-list" id="bside-list"></ol>
+              </div>
+            </div>
           </div>
         </div>
+
+        <!-- 结尾温柔漫画插图：宣纸墨印四周柔边羽化收尾 -->
+        <figure class="ending-panel-wrap fade-reveal" data-zoom="assets/hero/ending_panel.jpg" data-cap="2026 → 2027">
+          <img class="ending-panel-img" src="assets/hero/ending_panel.jpg" alt="2026 结尾画面" />
+        </figure>
 
         <footer class="xy-foot ink">
           <span>2026</span>
