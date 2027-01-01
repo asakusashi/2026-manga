@@ -328,8 +328,10 @@
     });
   });
 
-  // EXTRA 明面推广 + P7 物理撕封条动画 + 暗室惊喜彩蛋点亮
-  document.getElementById("p6-promo-text").textContent = extra.promo_text || "";
+  // P6 2026 完结与 2027 结语 + P7 极简纯黑一划展开（支持拖拽向右划或直接点击）
+  const closingEl = document.getElementById("p6-closing-note");
+  if (closingEl) closingEl.textContent = extra.closing_note || "";
+
   const bsideListEl = document.getElementById("bside-list");
   bsideListEl.innerHTML = (extra.bside_tracks || [])
     .map(
@@ -341,36 +343,88 @@
     )
     .join("");
 
-  const sealVault = document.getElementById("seal-vault");
-  const sealCover = document.getElementById("seal-cover");
+  const slashStage = document.getElementById("slash-stage");
+  const slashGate = document.getElementById("slash-gate");
+  const slashTrack = document.getElementById("slash-track");
+  const slashFill = document.getElementById("slash-fill");
+  const slashKnob = document.getElementById("slash-knob");
   const resealBtn = document.getElementById("reseal-btn");
-  const cinemaEgg = document.getElementById("cinema-egg");
-  const eggLightBtn = document.getElementById("egg-light-btn");
 
-  if (sealCover && sealVault) {
-    const tearSeal = () => {
-      sealVault.classList.add("unsealed");
+  function openSlash() {
+    if (!slashGate || !slashStage || slashStage.classList.contains("opened")) return;
+    slashGate.classList.add("slashing");
+    setTimeout(() => {
+      slashStage.classList.add("opened");
+    }, 420);
+  }
+
+  function closeSlash() {
+    if (!slashGate || !slashStage) return;
+    slashStage.classList.remove("opened");
+    slashGate.classList.remove("slashing");
+    if (slashFill) slashFill.style.width = "";
+    if (slashKnob) slashKnob.style.left = "";
+  }
+
+  if (slashGate && slashTrack) {
+    // 支持手指/鼠标向右滑动一划，也支持直接点击顺滑划开
+    let dragging = false;
+    let startX = 0;
+    let moved = false;
+
+    const onDown = (e) => {
+      dragging = true;
+      moved = false;
+      startX = e.touches ? e.touches[0].clientX : e.clientX;
+      if (slashFill) slashFill.style.transition = "none";
+      if (slashKnob) slashKnob.style.transition = "none";
     };
-    sealCover.addEventListener("click", tearSeal);
-    sealCover.addEventListener("keydown", (e) => {
+
+    const onMove = (e) => {
+      if (!dragging) return;
+      const curX = e.touches ? e.touches[0].clientX : e.clientX;
+      const dx = Math.max(0, curX - startX);
+      if (dx > 8) moved = true;
+      const maxW = Math.max(120, slashTrack.clientWidth - 28);
+      const ratio = Math.min(1, dx / maxW);
+      if (slashFill) slashFill.style.width = `${(ratio * 100).toFixed(1)}%`;
+      if (slashKnob) slashKnob.style.left = `${(ratio * maxW).toFixed(1)}px`;
+      if (ratio >= 0.65) {
+        dragging = false;
+        if (slashFill) slashFill.style.transition = "";
+        if (slashKnob) slashKnob.style.transition = "";
+        openSlash();
+      }
+    };
+
+    const onUp = () => {
+      if (!dragging) return;
+      dragging = false;
+      if (slashFill) slashFill.style.transition = "";
+      if (slashKnob) slashKnob.style.transition = "";
+      if (!moved) {
+        openSlash();
+      } else {
+        if (slashFill) slashFill.style.width = "";
+        if (slashKnob) slashKnob.style.left = "";
+      }
+    };
+
+    slashGate.addEventListener("mousedown", onDown);
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseup", onUp);
+    slashGate.addEventListener("touchstart", onDown, { passive: true });
+    window.addEventListener("touchmove", onMove, { passive: true });
+    window.addEventListener("touchend", onUp);
+    slashGate.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        tearSeal();
+        openSlash();
       }
     });
   }
-  if (resealBtn && sealVault) {
-    resealBtn.addEventListener("click", () => {
-      sealVault.classList.remove("unsealed");
-    });
-  }
-  if (eggLightBtn && cinemaEgg) {
-    eggLightBtn.addEventListener("click", () => {
-      cinemaEgg.classList.add("lit");
-    });
-  }
-  if (isExport && cinemaEgg) {
-    cinemaEgg.classList.add("lit");
+  if (resealBtn) {
+    resealBtn.addEventListener("click", closeSlash);
   }
 
   // ==================== 详情弹窗 ====================
