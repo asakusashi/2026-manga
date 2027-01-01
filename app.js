@@ -309,12 +309,19 @@
     .join("");
 
   // ==================== P6 致谢（点按飘小爱心互动） & EXTRA（推广 + B-SIDE 封印） ====================
+  const geminiSvg = `<svg class="gemini-star" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="geminiGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4285F4"/><stop offset="52%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#D96570"/></linearGradient></defs><path fill="url(#geminiGrad)" d="M12 1.5C12 7.3 7.3 12 1.5 12C7.3 12 12 16.7 12 22.5C12 16.7 16.7 12 22.5 12C16.7 12 12 7.3 12 1.5Z"/></svg>`;
   const creditsEl = document.getElementById("p6-credits");
   creditsEl.innerHTML = credits
-    .map((c) => `<button type="button" class="cc-pill">${c.name}</button>`)
+    .map((c) => {
+      if (c.name === "Gemini") {
+        return `<button type="button" class="cc-pill is-gemini">${geminiSvg}<span class="gemini-word">Gemini</span></button>`;
+      }
+      return `<button type="button" class="cc-pill">${c.name}</button>`;
+    })
     .join("");
 
   const heartIcons = ["♥", "♡", "♥"];
+  const geminiIcons = ["✦", "♥", "✦"];
   creditsEl.querySelectorAll(".cc-pill").forEach((pill) => {
     pill.addEventListener("click", () => {
       pill.classList.remove("pop");
@@ -322,11 +329,13 @@
       pill.classList.add("pop");
       setTimeout(() => pill.classList.remove("pop"), 220);
 
+      const isGem = pill.classList.contains("is-gemini");
+      const icons = isGem ? geminiIcons : heartIcons;
       const count = 2 + Math.floor(Math.random() * 2);
       for (let i = 0; i < count; i++) {
         const h = document.createElement("span");
-        h.className = "heart-float";
-        h.textContent = heartIcons[i % heartIcons.length];
+        h.className = isGem ? "heart-float gemini-float" : "heart-float";
+        h.textContent = icons[i % icons.length];
         const dx = (Math.random() * 36 - 18).toFixed(0);
         const dxEnd = (Number(dx) + (Math.random() * 26 - 13)).toFixed(0);
         h.style.setProperty("--hx", `calc(-50% + ${dx}px)`);

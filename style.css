@@ -966,6 +966,38 @@ body.export-mode .fade-reveal {
   transform: scale(0.94);
   border-color: var(--coral);
 }
+.cc-pill.is-gemini {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 15px 6px 12px;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(135deg, #f7faff, #fdf6fa) padding-box,
+    linear-gradient(135deg, #4285f4, #9b72cb, #d96570) border-box;
+  box-shadow: 0 3px 12px rgba(108, 114, 212, 0.16);
+  font-weight: 700;
+}
+.cc-pill.is-gemini:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 16px rgba(108, 114, 212, 0.24);
+}
+.gemini-star {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: block;
+}
+.gemini-word {
+  background: linear-gradient(115deg, #2b6be0 0%, #8a56c2 52%, #cf5666 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.02em;
+}
+.heart-float.gemini-float {
+  color: #8f72df;
+}
 
 /* 飘起的红粉小爱心 */
 .heart-float {
@@ -1314,6 +1346,19 @@ body.export-p6-p7 #p6 .cc-pill {
   border-color: rgba(255, 255, 255, 0.14);
   color: #eceae4;
 }
+body.export-p6-p7 #p6 .cc-pill.is-gemini {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(135deg, #191d2b, #231926) padding-box,
+    linear-gradient(135deg, #5d9bff, #b388eb, #ef7c87) border-box;
+  box-shadow: 0 3px 14px rgba(126, 118, 232, 0.26);
+}
+body.export-p6-p7 #p6 .gemini-word {
+  background: linear-gradient(115deg, #8ab8ff 0%, #caa6ff 52%, #f69aa4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 body.export-p6-p7 #p6 .closing-note-box {
   background: rgba(255, 255, 255, 0.045);
   border-color: rgba(255, 255, 255, 0.1);
@@ -1598,6 +1643,19 @@ body.export-p6-p7 .tail-bridge {
   body:not(.export-mode) .cc-pill:hover {
     background: rgba(226, 128, 109, 0.14);
     border-color: rgba(226, 128, 109, 0.48);
+  }
+  body:not(.export-mode) .cc-pill.is-gemini {
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(135deg, #1b2030, #251b29) padding-box,
+      linear-gradient(135deg, #5d9bff, #b388eb, #ef7c87) border-box;
+    box-shadow: 0 3px 14px rgba(126, 118, 232, 0.26);
+  }
+  body:not(.export-mode) .gemini-word {
+    background: linear-gradient(115deg, #8ab8ff 0%, #caa6ff 52%, #f69aa4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   body:not(.export-mode) .closing-note-box {
     background: rgba(255, 255, 255, 0.05);
