@@ -43,7 +43,7 @@
             <span class="c-coral">漫画汉化</span><br/>
             <span class="c-ink">年终总结</span>
           </h1>
-          <div class="p1-sub">2026 年微博汉化发布归档 · 浅草</div>
+          <div class="p1-sub">2026 年汉化发布归档 · 浅草</div>
         </div>
 
         <div class="p1-vertical-row fade-reveal">
@@ -53,11 +53,11 @@
             <i>·</i>
             <span><strong>7,370</strong> 页</span>
             <i>·</i>
-            <span><strong>26</strong> 部连载</span>
+            <span><strong>25</strong> 部连载</span>
             <i>·</i>
             <span><strong>17</strong> 篇短篇</span>
           </div>
-          <div class="v-text v-right">连载二十六部<br/>短篇一十七篇</div>
+          <div class="v-text v-right">连载二十五部<br/>短篇一十七篇</div>
         </div>
 
         <footer class="xy-foot coral">
@@ -139,7 +139,7 @@
       <div class="poster-inner p3-inner">
         <header class="xy-topbar">
           <div class="xy-stamp celadon">
-            <span class="stamp-ring">SERIES · 26</span>
+            <span class="stamp-ring">SERIES · 25</span>
             <span class="stamp-core">连载</span>
           </div>
           <div class="xy-dots celadon"><span>03</span><span>/</span><span>06</span></div>
@@ -148,7 +148,7 @@
         <div class="film-intro fade-reveal">
           <div class="film-kicker">2026 SERIALIZED WORKS</div>
           <h2>2026 连载记录</h2>
-          <p>全年共更新 26 部连载作品。<span class="no-export">悬停可暂停滚动，点击封面可查看各话发布记录。</span></p>
+          <p>全年共更新 25 部连载作品。<span class="no-export">悬停可暂停滚动，点击封面可查看各话发布记录。</span></p>
         </div>
 
         <!-- 浅色双排电影胶片双向滚动墙 -->
@@ -218,14 +218,17 @@
           <div class="xy-dots warm"><span>05</span><span>/</span><span>06</span></div>
         </header>
 
-        <div class="os-head fade-reveal">
-          <div class="os-kicker">17 ONESHOTS · 699 PAGES</div>
-          <h2>2026 短篇目录</h2>
+        <div class="os-head-row fade-reveal">
+          <div class="os-head">
+            <div class="os-kicker">17 ONESHOTS · 699 PAGES</div>
+            <h2>2026 短篇目录</h2>
+          </div>
+          <button class="shuffle-btn no-export" id="p5-shuffle-btn">换一批 ↻</button>
         </div>
 
-        <!-- 书店特展感日文标题自由排版墙 -->
-        <div class="exhibit-wall-box fade-reveal">
-          <div class="exhibit-wall" id="p5-jp-wall"></div>
+        <!-- 散落电影票区域（每次展示 6 张，点击换一批切换，点票面下方出链接） -->
+        <div class="cinema-desk fade-reveal">
+          <div class="scattered-tickets" id="p5-scattered-tickets"></div>
           <div class="exhibit-inspector no-export" id="p5-inspector"></div>
         </div>
 
@@ -233,7 +236,7 @@
         <div class="ticket-sec-label fade-reveal">SELECTED · 精选三篇</div>
         <div class="ticket-stack fade-reveal" id="p5-tickets"></div>
 
-        <!-- 17 篇完整索引 -->
+        <!-- 17 篇完整索引（全部带微博超链接） -->
         <div class="xy-mini-index fade-reveal" id="p5-index"></div>
 
         <footer class="xy-foot warm">

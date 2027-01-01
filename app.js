@@ -76,7 +76,15 @@
     .map((s) => `<span class="roster-pill" data-series="${encodeURIComponent(s.work)}">${s.work}</span>`)
     .join("");
 
-  // ==================== P4 纯净画册流式高光（图文零重叠） ====================
+  // ==================== P4 纯净画册流式高光（图文零重叠 + 微博超链接） ====================
+  function renderLinks(links, alignCls = "") {
+    if (!links || !links.length) return "";
+    return `<div class="ed-links ${alignCls} no-export">${links
+      .filter((l) => l.url)
+      .map((l) => `<a class="ed-link-pill" href="${l.url}" target="_blank">${l.label}</a>`)
+      .join("")}</div>`;
+  }
+
   const [h1, h2, h3, h4] = highlights;
   document.getElementById("flow-highlights").innerHTML = `
     <!-- 1. 半调子恋人 第31话 -->
@@ -85,6 +93,7 @@
         <div>
           <div class="ed-quote">${h1.quote_title}</div>
           <div class="ed-sub">${h1.episode_title} · ${h1.author}</div>
+          ${renderLinks(h1.links)}
         </div>
         <div class="ed-mini-duo">
           <img src="${h1.images[0].src}" data-zoom="${h1.images[0].src}" data-cap="${h1.episode_title}" />
@@ -111,6 +120,7 @@
       <div style="text-align:center;">
         <div class="ed-quote">${h2.quote_title}</div>
         <div class="ed-sub">${h2.episode_title} · ${h2.author}</div>
+        ${renderLinks(h2.links, "center")}
         ${h2.comment ? `<p class="ed-note">${h2.comment}</p>` : ""}
       </div>
     </article>
@@ -122,6 +132,7 @@
         <div class="ed-quote">${h3.quote_title}</div>
         <div class="ed-sub">${h3.episode_title}</div>
         <div class="ed-sub">${h3.author}</div>
+        ${renderLinks(h3.links)}
         ${h3.comment ? `<p class="ed-note">${h3.comment}</p>` : ""}
       </div>
     </article>
@@ -132,32 +143,72 @@
         <div class="ed-quote">${h4.quote_title}</div>
         <div class="ed-sub">${h4.episode_title}</div>
         <div class="ed-sub">${h4.author}</div>
+        ${renderLinks(h4.links, "right")}
         ${h4.comment ? `<p class="ed-note">${h4.comment}</p>` : ""}
       </div>
       <img class="ed-split-img" src="${h4.images[0].src}" data-zoom="${h4.images[0].src}" data-cap="${h4.episode_title}" />
     </article>
   `;
 
-  // ==================== P5 短篇书店特展（日文排版墙 + 横幅书签票根） ====================
-  const wallEl = document.getElementById("p5-jp-wall");
+  // ==================== P5 短篇散落电影票 + 换一批 + 精选票根 + 底部全超链接 ====================
+  const ticketsEl = document.getElementById("p5-scattered-tickets");
   const inspEl = document.getElementById("p5-inspector");
-  const tier = (o) => (o.reposts >= 200 || o.pages >= 70 ? "t1" : o.reposts >= 60 || o.pages >= 50 ? "t2" : "t3");
+  const shuffleBtn = document.getElementById("p5-shuffle-btn");
+  const BATCH_SIZE = 6;
+  let batchOffset = 0;
 
   function showInsp(o) {
     inspEl.innerHTML = `
-      <div style="font-weight:700;color:var(--ink);margin-bottom:2px;">${o.work} <span style="font-family:var(--mono);font-weight:400;color:var(--warm);font-size:10.5px;">· ${o.author} · ${o.pages}p</span></div>
-      <div>${o.summary || ""} <a href="${o.url}" target="_blank" style="color:var(--sky);font-weight:600;margin-left:4px;">微博原贴 ↗</a></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+        <span style="font-weight:700;color:var(--ink);font-size:13px;">${o.work} <span style="font-weight:400;color:var(--ink-3);font-size:11px;">/ ${o.jp}</span></span>
+        <span style="font-family:var(--mono);color:var(--warm);font-size:10.5px;">${o.author} · ${o.pages}p · ${o.date}</span>
+      </div>
+      ${o.summary ? `<div style="margin-bottom:6px;line-height:1.55;">${o.summary}</div>` : ""}
+      <a href="${o.url}" target="_blank" style="display:inline-block;color:var(--coral);font-weight:700;font-size:11.5px;text-decoration:underline;">前往该短篇微博原贴 ↗</a>
     `;
   }
-  wallEl.innerHTML = oneshots.map((o, i) => `<button class="ex-jp ${tier(o)} ${i === 1 ? "active" : ""}" data-i="${i}">${o.jp}</button>`).join("");
-  showInsp(oneshots[1] || oneshots[0]);
-  wallEl.querySelectorAll(".ex-jp").forEach((b) => {
-    b.addEventListener("click", () => {
-      wallEl.querySelectorAll(".ex-jp").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active");
-      showInsp(oneshots[Number(b.dataset.i)]);
+
+  function renderMovieBatch() {
+    const batch = [];
+    for (let i = 0; i < BATCH_SIZE; i++) {
+      const idx = (batchOffset + i) % oneshots.length;
+      batch.push({ item: oneshots[idx], idx });
+    }
+    const tones = ["tone-a", "tone-b", "tone-c"];
+    ticketsEl.innerHTML = batch
+      .map(
+        ({ item, idx }, pos) => `
+        <button class="movie-stub ${tones[pos % 3]} ${pos === 0 ? "active" : ""}" data-idx="${idx}">
+          <div class="stub-main">
+            <div class="stub-jp">${item.jp}</div>
+            <div class="stub-cn">${item.work}</div>
+          </div>
+          <div class="stub-side">
+            <span>NO.${String(idx + 1).padStart(2, "0")}</span>
+            <strong>${item.pages}p</strong>
+          </div>
+        </button>`
+      )
+      .join("");
+
+    showInsp(batch[0].item);
+
+    ticketsEl.querySelectorAll(".movie-stub").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ticketsEl.querySelectorAll(".movie-stub").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        showInsp(oneshots[Number(btn.dataset.idx)]);
+      });
     });
-  });
+  }
+
+  renderMovieBatch();
+  if (shuffleBtn) {
+    shuffleBtn.addEventListener("click", () => {
+      batchOffset = (batchOffset + BATCH_SIZE) % oneshots.length;
+      renderMovieBatch();
+    });
+  }
 
   document.getElementById("p5-tickets").innerHTML = featured_oneshots
     .map(
@@ -168,7 +219,7 @@
         </div>
         <div class="ticket-body">
           <div class="ticket-top">
-            <span class="ticket-title">${fo.work}</span>
+            <a href="${fo.url}" target="_blank" class="ticket-title">${fo.work}</a>
             <span class="ticket-meta">${fo.pages}p · ${fo.reposts}转</span>
           </div>
           <div class="ticket-jp">${fo.jp} · ${fo.author}</div>
@@ -178,8 +229,9 @@
     )
     .join("");
 
+  // 底部 17 篇完整索引全部带微博超链接
   document.getElementById("p5-index").innerHTML = oneshots
-    .map((o, i) => `<div>${String(i + 1).padStart(2, "0")}. ${o.work}（${o.pages}p）</div>`)
+    .map((o, i) => `<a href="${o.url}" target="_blank">${String(i + 1).padStart(2, "0")}. ${o.work}（${o.pages}p）↗</a>`)
     .join("");
 
   // ==================== P6 致谢（无次数、无高亮，按频次静默排序） ====================

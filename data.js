@@ -3,7 +3,7 @@ window.ARCHIVE_2026 = {
     "year": 2026,
     "id": "浅草",
     "generated_at": "2026-12-31",
-    "total_series": 26,
+    "total_series": 25,
     "total_serial_eps": 330,
     "total_serial_pages": 6671,
     "total_oneshots": 17,
@@ -2785,46 +2785,13 @@ window.ARCHIVE_2026 = {
           "url": "https://weibo.com/7778872304/RoXtn3h2g"
         }
       ]
-    },
-    {
-      "work": "ぽろっぽ日記",
-      "jp_name": "ぽろっぽ日記",
-      "cover": "assets/covers_cn/ぽろっぽ日記.jpg",
-      "cover_filename": "ぽろっぽ日記.jpg",
-      "eps": 1,
-      "pages": 9,
-      "span": "第 1 话",
-      "tags": [
-        "2026新坑"
-      ],
-      "reposts": 16,
-      "comments": 2,
-      "attitudes": 67,
-      "engagement": 85,
-      "top_ep": {
-        "label": "第01话",
-        "date": "2026-11-08",
-        "reposts": 16,
-        "attitudes": 67,
-        "url": "https://weibo.com/7778872304/RqsaTuDGr"
-      },
-      "latest_url": "https://weibo.com/7778872304/RqsaTuDGr",
-      "first_url": "https://weibo.com/7778872304/RqsaTuDGr",
-      "ep_list": [
-        {
-          "date": "2026-11-08",
-          "ep": "第01话",
-          "pages": "9",
-          "url": "https://weibo.com/7778872304/RqsaTuDGr"
-        }
-      ]
     }
   ],
   "highlights": [
     {
       "id": "bandiaozi-31",
       "work": "半调子恋人",
-      "quote_title": "「所有的情绪，都凝聚在了鼓声中——」",
+      "quote_title": "「所有的情感，都倾注在了鼓声中——」",
       "episode_title": "《半调子恋人》第 31 话",
       "author": "川田大智",
       "date": "2026-01-07",
@@ -2846,7 +2813,12 @@ window.ARCHIVE_2026 = {
         }
       ],
       "comment": "",
-      "url": "https://weibo.com/7778872304/QlZS8rB98"
+      "links": [
+        {
+          "label": "第 31 话微博 ↗",
+          "url": "https://weibo.com/7778872304/QlZS8rB98"
+        }
+      ]
     },
     {
       "id": "sistar-30-34-43",
@@ -2861,21 +2833,37 @@ window.ARCHIVE_2026 = {
         {
           "src": "assets/highlights/sistar_1.jpg",
           "alt": "姐妹星再闪耀 第30话",
-          "caption": "第 30 话"
+          "caption": "第 30 话",
+          "url": "https://weibo.com/7778872304/QmtvNB9wK"
         },
         {
           "src": "assets/highlights/sistar_2.jpg",
           "alt": "姐妹星再闪耀 第34话",
-          "caption": "第 34 话"
+          "caption": "第 34 话",
+          "url": "https://weibo.com/7778872304/Quhix0B3y"
         },
         {
           "src": "assets/highlights/sistar_3.jpg",
           "alt": "姐妹星再闪耀 第43话",
-          "caption": "第 43 话"
+          "caption": "第 43 话",
+          "url": "https://weibo.com/7778872304/R8XYDzy91"
         }
       ],
       "comment": "",
-      "url": "https://weibo.com/7778872304/Quhix0B3y"
+      "links": [
+        {
+          "label": "第 30 话 ↗",
+          "url": "https://weibo.com/7778872304/QmtvNB9wK"
+        },
+        {
+          "label": "第 34 话 ↗",
+          "url": "https://weibo.com/7778872304/Quhix0B3y"
+        },
+        {
+          "label": "第 43 话 ↗",
+          "url": "https://weibo.com/7778872304/R8XYDzy91"
+        }
+      ]
     },
     {
       "id": "silin-22",
@@ -2893,7 +2881,12 @@ window.ARCHIVE_2026 = {
         }
       ],
       "comment": "",
-      "url": "https://weibo.com/7778872304/Qx66PuwGJ"
+      "links": [
+        {
+          "label": "第 22 话微博 ↗",
+          "url": "https://weibo.com/7778872304/Qx66PuwGJ"
+        }
+      ]
     },
     {
       "id": "minami-11",
@@ -2911,7 +2904,12 @@ window.ARCHIVE_2026 = {
         }
       ],
       "comment": "",
-      "url": "https://weibo.com/7778872304/RcBYI4mpE"
+      "links": [
+        {
+          "label": "第 11 话微博 ↗",
+          "url": "https://weibo.com/7778872304/RcBYI4mpE"
+        }
+      ]
     }
   ],
   "oneshots": [
