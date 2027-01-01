@@ -53,8 +53,8 @@
     });
   });
 
+  document.getElementById("p2-wb-orig").textContent = meta.weibo.orig_posts.toLocaleString();
   document.getElementById("p2-wb-rep").textContent = meta.weibo.reposts.toLocaleString();
-  document.getElementById("p2-wb-com").textContent = meta.weibo.comments.toLocaleString();
   document.getElementById("p2-wb-att").textContent = meta.weibo.attitudes.toLocaleString();
 
   // ==================== P3 连载浅色双排胶片墙 (26部) ====================

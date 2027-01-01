@@ -29,6 +29,25 @@ window.ARCHIVE_2026 = {
       "comments": 2498,
       "attitudes": 36744,
       "engagement": 49505
+    },
+    "bilibili": {
+      "articles": 109,
+      "article_views": 323116,
+      "article_likes": 3021,
+      "article_favs": 904,
+      "dynamics_orig": 499,
+      "dynamics_total": 528,
+      "dynamic_likes": 21348,
+      "dynamic_comments": 2029,
+      "dynamic_forwards": 383
+    },
+    "xiaohongshu": {
+      "notes": 59,
+      "views": 232627,
+      "likes": 11622,
+      "favs": 3457,
+      "comments": 1098,
+      "shares": 858
     }
   },
   "monthly": [
@@ -3167,9 +3186,9 @@ window.ARCHIVE_2026 = {
       "engagement": 1858,
       "summary": "——不是偶像的神原小姐，我不认识也不感兴趣",
       "url": "https://weibo.com/7778872304/QmP0H12HL",
-      "badge": "年度转发最高 · 888 转",
+      "badge": "微博 & 小红书双平台第一",
       "image": "assets/oneshots_cn/偶像就是偶像.jpg",
-      "comment": "「不是偶像的神原小姐，我不认识也不感兴趣」——久遠瀬々 38 页短篇，2026 年 1 月发布，也是今年本号转发数最高的一篇。"
+      "comment": "「不是偶像的神原小姐，我不认识也不感兴趣」——久遠瀬々 38 页短篇，2026 年 1 月发布，是今年微博（888 转）与小红书（2.7 万观看 / 2,086 赞）双平台数据第一的一篇。"
     },
     {
       "work": "utopia",

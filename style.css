@@ -323,17 +323,37 @@ body.export-mode .fade-reveal {
 .xb-col.peak .xb-num { color: var(--ink); font-weight: 700; }
 .xb-lbl { font-size: 9.5px; color: var(--ink-3); margin-top: 4px; font-family: var(--mono); }
 
-.wb-summary-line {
-  font-size: 12.5px;
-  color: var(--ink-2);
-  text-align: center;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(78, 147, 179, 0.2);
-  border-radius: 8px;
-  padding: 8px 12px;
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
 }
-.wb-summary-line strong { color: var(--ink); font-family: var(--mono); }
-.p2-tako-space { height: 195px; }
+.plat-card {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(78, 147, 179, 0.22);
+  border-radius: 10px;
+  padding: 10px 9px;
+  text-align: center;
+}
+.plat-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sky);
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.plat-main {
+  font-size: 11.5px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.plat-main strong { font-family: var(--mono); font-size: 13px; }
+.plat-sub {
+  font-size: 10px;
+  color: var(--ink-3);
+  line-height: 1.35;
+}
+.p2-tako-space { height: 185px; }
 
 /* ==================== P3 浅色双排电影胶片滚动墙 (猫恋贺图 + 青瓷和纸) ==================== */
 .film-intro { max-width: 58%; margin: 14px 0 34px; }
