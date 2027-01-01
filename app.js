@@ -76,7 +76,7 @@
     .map((s) => `<span class="roster-pill" data-series="${encodeURIComponent(s.work)}">${s.work}</span>`)
     .join("");
 
-  // ==================== P4 纯净画册流式高光（图文零重叠 + 微博超链接） ====================
+  // ==================== P4 宣纸墨印 × 方向柔边羽化高光特辑 ====================
   function renderLinks(links, alignCls = "") {
     if (!links || !links.length) return "";
     return `<div class="ed-links ${alignCls} no-export">${links
@@ -87,10 +87,11 @@
 
   const [h1, h2, h3, h4] = highlights;
   document.getElementById("flow-highlights").innerHTML = `
-    <!-- 1. 半调子恋人 第31话 -->
+    <!-- 01. 半调子恋人 第31话 -->
     <article class="fade-reveal">
       <div class="ed-bandiaozi-top">
         <div>
+          <span class="ed-no">NO.01</span>
           <div class="ed-quote">${h1.quote_title}</div>
           <div class="ed-sub">${h1.episode_title} · ${h1.author}</div>
           ${renderLinks(h1.links)}
@@ -100,11 +101,13 @@
           <img src="${h1.images[1].src}" data-zoom="${h1.images[1].src}" data-cap="${h1.episode_title}" />
         </div>
       </div>
-      <img class="ed-spread-img" src="${h1.images[2].src}" data-zoom="${h1.images[2].src}" data-cap="${h1.episode_title}" />
+      <div class="ed-spread-bleed">
+        <img class="ed-spread-img" src="${h1.images[2].src}" data-zoom="${h1.images[2].src}" data-cap="${h1.episode_title}" />
+      </div>
       ${h1.comment ? `<p class="ed-note">${h1.comment}</p>` : ""}
     </article>
 
-    <!-- 2. 姐妹星再闪耀 30 / 34 / 43 话 -->
+    <!-- 02. 姐妹星再闪耀 30 / 34 / 43 话 -->
     <article class="fade-reveal">
       <div class="ed-gallery-trio">
         ${h2.images
@@ -118,6 +121,7 @@
           .join("")}
       </div>
       <div style="text-align:center;">
+        <span class="ed-no">NO.02</span>
         <div class="ed-quote">${h2.quote_title}</div>
         <div class="ed-sub">${h2.episode_title} · ${h2.author}</div>
         ${renderLinks(h2.links, "center")}
@@ -125,10 +129,11 @@
       </div>
     </article>
 
-    <!-- 3. Climax死灵法术 第22话 (左图右文，零重叠) -->
-    <article class="ed-split fade-reveal">
-      <img class="ed-split-img" src="${h3.images[0].src}" data-zoom="${h3.images[0].src}" data-cap="${h3.episode_title}" />
+    <!-- 03. Climax死灵法术 第22话 (左贴边出血单侧羽化 + 右宣纸留白) -->
+    <article class="ed-bleed-split fade-reveal">
+      <img class="ed-feather-panel fade-right" src="${h3.images[0].src}" data-zoom="${h3.images[0].src}" data-cap="${h3.episode_title}" />
       <div class="ed-split-copy">
+        <span class="ed-no">NO.03</span>
         <div class="ed-quote">${h3.quote_title}</div>
         <div class="ed-sub">${h3.episode_title}</div>
         <div class="ed-sub">${h3.author}</div>
@@ -137,25 +142,68 @@
       </div>
     </article>
 
-    <!-- 4. MINAMI THE SUPER EVOLUTION 第11话 (左文右图，零重叠) -->
-    <article class="ed-split reverse fade-reveal">
+    <!-- 04. MINAMI THE SUPER EVOLUTION 第11话 (左宣纸留白 + 右贴边出血单侧羽化) -->
+    <article class="ed-bleed-split reverse fade-reveal">
       <div class="ed-split-copy">
+        <span class="ed-no">NO.04</span>
         <div class="ed-quote">${h4.quote_title}</div>
         <div class="ed-sub">${h4.episode_title}</div>
         <div class="ed-sub">${h4.author}</div>
         ${renderLinks(h4.links, "right")}
         ${h4.comment ? `<p class="ed-note">${h4.comment}</p>` : ""}
       </div>
-      <img class="ed-split-img" src="${h4.images[0].src}" data-zoom="${h4.images[0].src}" data-cap="${h4.episode_title}" />
+      <img class="ed-feather-panel fade-left" src="${h4.images[0].src}" data-zoom="${h4.images[0].src}" data-cap="${h4.episode_title}" />
     </article>
   `;
 
-  // ==================== P5 短篇散落电影票 + 换一批 + 精选票根 + 底部全超链接 ====================
+  // ==================== P5 短篇带图散落电影画片票根（横竖自适应 + 换一批 + 精选 + 底部全超链接） ====================
   const ticketsEl = document.getElementById("p5-scattered-tickets");
   const inspEl = document.getElementById("p5-inspector");
   const shuffleBtn = document.getElementById("p5-shuffle-btn");
-  const BATCH_SIZE = 6;
-  let batchOffset = 0;
+  const batchNumEl = document.getElementById("p5-batch-num");
+
+  // 智能分组：确保每批网格对称饱满（横图整排跨2列 + 2张竖图，纯竖图每批4张）
+  const landscapeIdxs = [];
+  const portraitIdxs = [];
+  oneshots.forEach((o, i) => {
+    if (o.orientation === "landscape") landscapeIdxs.push(i);
+    else portraitIdxs.push(i);
+  });
+
+  // 编排 5 批涵盖全部 17 篇（第 1 批含 1 张大横图 + 2 张高人气竖图，视觉最丰富）
+  const batches = [];
+  const pQueue = [...portraitIdxs];
+  const lQueue = [...landscapeIdxs];
+  // 第 1 批：放一张横图（如少年之日的独角仙）+ 2 张竖图（偶像就是偶像、utopia）
+  const firstBatch = [];
+  if (lQueue.length) firstBatch.push(lQueue.shift());
+  const preferTop = [1, 6].filter((i) => pQueue.includes(i)); // 偶像就是偶像、utopia
+  preferTop.forEach((i) => {
+    pQueue.splice(pQueue.indexOf(i), 1);
+    firstBatch.push(i);
+  });
+  while (firstBatch.length < 3 && pQueue.length) firstBatch.push(pQueue.shift());
+  batches.push(firstBatch);
+
+  // 第 2 批：4 张竖图
+  if (pQueue.length >= 4) batches.push(pQueue.splice(0, 4));
+  // 第 3 批：另一张横图（如野兽般饥渴）+ 2 张竖图
+  if (lQueue.length) {
+    const b = [lQueue.shift()];
+    while (b.length < 3 && pQueue.length) b.push(pQueue.shift());
+    batches.push(b);
+  }
+  // 剩余竖图每 4 张一批，最后不足 4 张用最前竖图补齐偶数格避免缺角
+  while (pQueue.length > 0) {
+    const b = pQueue.splice(0, 4);
+    if (b.length % 2 === 1 && portraitIdxs.length) {
+      const filler = portraitIdxs.find((i) => !b.includes(i));
+      if (filler !== undefined) b.push(filler);
+    }
+    batches.push(b);
+  }
+
+  let currentBatch = 0;
 
   function showInsp(o) {
     inspEl.innerHTML = `
@@ -164,38 +212,51 @@
         <span style="font-family:var(--mono);color:var(--warm);font-size:10.5px;">${o.author} · ${o.pages}p · ${o.date}</span>
       </div>
       ${o.summary ? `<div style="margin-bottom:6px;line-height:1.55;">${o.summary}</div>` : ""}
-      <a href="${o.url}" target="_blank" style="display:inline-block;color:var(--coral);font-weight:700;font-size:11.5px;text-decoration:underline;">前往该短篇微博原贴 ↗</a>
+      <div style="display:flex;gap:14px;align-items:center;">
+        <a href="${o.url}" target="_blank" style="color:var(--coral);font-weight:700;font-size:11.5px;text-decoration:underline;">前往该短篇微博原贴 ↗</a>
+        ${o.cover ? `<button class="insp-zoom-btn" data-zoom-src="${o.cover}" data-zoom-cap="${o.work}（${o.jp}）" style="background:none;border:none;color:var(--sky);font-size:11.5px;cursor:pointer;font-weight:600;">查看大图</button>` : ""}
+      </div>
     `;
+    const zBtn = inspEl.querySelector(".insp-zoom-btn");
+    if (zBtn) {
+      zBtn.addEventListener("click", () => {
+        const lb = document.getElementById("lightbox");
+        document.getElementById("lightbox-img").src = zBtn.dataset.zoomSrc;
+        document.getElementById("lightbox-cap").textContent = zBtn.dataset.zoomCap;
+        lb.classList.add("open");
+      });
+    }
   }
 
   function renderMovieBatch() {
-    const batch = [];
-    for (let i = 0; i < BATCH_SIZE; i++) {
-      const idx = (batchOffset + i) % oneshots.length;
-      batch.push({ item: oneshots[idx], idx });
-    }
+    const idxs = batches[currentBatch] || [];
+    if (batchNumEl) batchNumEl.textContent = `${currentBatch + 1}/${batches.length}`;
     const tones = ["tone-a", "tone-b", "tone-c"];
-    ticketsEl.innerHTML = batch
-      .map(
-        ({ item, idx }, pos) => `
-        <button class="movie-stub ${tones[pos % 3]} ${pos === 0 ? "active" : ""}" data-idx="${idx}">
-          <div class="stub-main">
-            <div class="stub-jp">${item.jp}</div>
-            <div class="stub-cn">${item.work}</div>
-          </div>
-          <div class="stub-side">
-            <span>NO.${String(idx + 1).padStart(2, "0")}</span>
-            <strong>${item.pages}p</strong>
-          </div>
-        </button>`
-      )
+    ticketsEl.innerHTML = idxs
+      .map((idx, pos) => {
+        const item = oneshots[idx];
+        const isLand = item.orientation === "landscape";
+        return `
+          <button class="photo-stub ${tones[pos % 3]} ${isLand ? "is-landscape" : ""} ${pos === 0 ? "active" : ""}" data-idx="${idx}">
+            <div class="ps-visual">
+              <img src="${item.cover}" alt="${item.work}" loading="lazy" />
+              <span class="ps-no">NO.${String(idx + 1).padStart(2, "0")}</span>
+              <span class="ps-pg">${item.pages}p</span>
+            </div>
+            <div class="ps-stub-foot">
+              <div class="ps-jp">${item.jp}</div>
+              <div class="ps-cn">${item.work}</div>
+              ${isLand ? `<div class="ps-author">${item.author}</div>` : ""}
+            </div>
+          </button>`;
+      })
       .join("");
 
-    showInsp(batch[0].item);
+    if (idxs.length) showInsp(oneshots[idxs[0]]);
 
-    ticketsEl.querySelectorAll(".movie-stub").forEach((btn) => {
+    ticketsEl.querySelectorAll(".photo-stub").forEach((btn) => {
       btn.addEventListener("click", () => {
-        ticketsEl.querySelectorAll(".movie-stub").forEach((b) => b.classList.remove("active"));
+        ticketsEl.querySelectorAll(".photo-stub").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         showInsp(oneshots[Number(btn.dataset.idx)]);
       });
@@ -205,7 +266,7 @@
   renderMovieBatch();
   if (shuffleBtn) {
     shuffleBtn.addEventListener("click", () => {
-      batchOffset = (batchOffset + BATCH_SIZE) % oneshots.length;
+      currentBatch = (currentBatch + 1) % batches.length;
       renderMovieBatch();
     });
   }
