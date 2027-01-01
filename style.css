@@ -1194,15 +1194,25 @@ body.export-mode .fade-reveal {
   background: rgba(233, 230, 222, 0.28);
 }
 
-/* 新结尾图：零硬框，四周大范围柔边羽化自然化入纯黑背景 */
+/* 新结尾图：零硬框，四边黑雾羽化彻底融化进纯黑背景 */
 .blend-ending {
-  margin: 0 -20px 8px;
+  margin: 0 -26px 8px;
   position: relative;
   cursor: zoom-in;
   opacity: 0;
+  overflow: hidden;
+}
+.blend-ending::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, #0d0e11 0%, rgba(13,14,17,0.72) 8%, transparent 24%, transparent 74%, rgba(13,14,17,0.78) 92%, #0d0e11 100%),
+    linear-gradient(to right, #0d0e11 0%, rgba(13,14,17,0.68) 6%, transparent 18%, transparent 82%, rgba(13,14,17,0.68) 94%, #0d0e11 100%);
 }
 .slash-stage.opened .blend-ending {
-  animation: endingFade 1.1s ease 0.45s forwards;
+  animation: endingFade 1.1s ease 0.4s forwards;
 }
 @keyframes endingFade {
   to { opacity: 1; }
@@ -1210,11 +1220,7 @@ body.export-mode .fade-reveal {
 .blend-ending-img {
   width: 100%;
   display: block;
-  filter: brightness(0.92) contrast(1.06);
-  -webkit-mask-image:
-    radial-gradient(ellipse 84% 82% at 50% 48%, #000 54%, rgba(0, 0, 0, 0.65) 74%, transparent 98%);
-  mask-image:
-    radial-gradient(ellipse 84% 82% at 50% 48%, #000 54%, rgba(0, 0, 0, 0.65) 74%, transparent 98%);
+  filter: brightness(0.9) contrast(1.06);
 }
 
 /* Modal & Lightbox */
